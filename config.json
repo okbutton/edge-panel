@@ -5,5 +5,16 @@
   "screen": "",
   "skin": "omarchy",
   "backgroundOpacity": 0.6,
-  "tileOpacity": 0.85
+  "tileOpacity": 0.85,
+  "effects": {
+    "enabled": false,
+    "motion": 1,
+    "aurora": 1,
+    "glass": true,
+    "glassTint": 0.5,
+    "ripples": true,
+    "tilt": true,
+    "gpuAware": true,
+    "gpuThreshold": 20
+  }
 }
