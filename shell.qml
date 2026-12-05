@@ -137,6 +137,8 @@ PanelWindow {
     function system(open: bool): void { systemScreen.open = open }
     function systemPage(index: int): void { systemScreen.show(index) }
     function effects(on: bool): void { Fx.setEnabled(on) }
+    function themes(open: bool): void { themesScreen.open = open }
+    function skin(name: string): void { Theme.setSkin(name) }
   }
 
   Item {
@@ -151,6 +153,7 @@ PanelWindow {
     readonly property real covered: Math.max(
       homeScreen.visible ? 1 - homeScreen.x / width : 0,
       systemScreen.visible ? 1 - systemScreen.x / width : 0,
+      themesScreen.visible ? 1 - themesScreen.x / width : 0,
       pullDown.visible ? 1 + pullDown.y / height : 0)
     readonly property real appOpacity: Theme.seeThrough || Fx.enabled ? 1 - covered : 1
 
@@ -435,19 +438,27 @@ PanelWindow {
       gridRows: Math.max(1, config.buttonRows)
       width: parent.width
       height: parent.height
-      onOpenChanged: if (open) systemScreen.open = false
+      onOpenChanged: if (open) { systemScreen.open = false; themesScreen.open = false }
     }
 
     SystemScreen {
       id: systemScreen
       width: parent.width
       height: parent.height
-      onOpenChanged: if (open) homeScreen.open = false
+      onOpenChanged: if (open) { homeScreen.open = false; themesScreen.open = false }
+    }
+
+    ThemesScreen {
+      id: themesScreen
+      width: parent.width
+      height: parent.height
+      onOpenChanged: if (open) { homeScreen.open = false; systemScreen.open = false }
     }
 
     PullDown {
       id: pullDown
       windows: edgeWindows
+      onThemesRequested: themesScreen.open = true
       width: parent.width
       height: parent.height
     }

@@ -17,7 +17,7 @@ plugin, picked up automatically.
   Window page: fullscreen, maximise, float, split and close.
 - **Pull-down.** Swipe down from the header for workspaces 1–6, system controls and media.
   - **System controls:** the Omarchy menu, stay awake, night light, do not disturb, mic
-    mute, audio output, screenshot, lock and effects.
+    mute, audio output, screenshot, lock, effects and themes.
   - **Media:** now playing, previous, play/pause, next, and a volume bar you drag.
 - **Home Assistant screen.** Tap the house in the header for your smart home. It opens on an energy overview like Home Assistant's energy dashboard, then
   one page per room of lights, switches, scenes, thermostats, media players and more.
@@ -124,7 +124,10 @@ per inch, against 109 for a 27" 1440p monitor).
 
 ### Skins
 
-A skin is a JSON file in `skins/`, named in `config.json` without its `.json`. Switching
+A skin is a JSON file in `skins/`, named in `config.json` without its `.json`. The
+**Themes** button in the pull-down opens a picker showing each skin in its own colours and
+font; tapping one switches to it and saves it to `config.json`
+(`qs -p ~/edge-panel ipc call panel skin pixel` does the same from a script). Switching
 skins, or editing the one in use, changes the panel at once. Five come with it:
 `matte-black` (the default), `paper` (light), `high-contrast`, `pixel`, a pixel-art
 look in your Omarchy theme's colours, and `weyland-yutani`, in the Weyland-Yutani Omarchy
@@ -161,6 +164,7 @@ Black:
 | `backdrop` | `aurora` | With effects on: `aurora`, the moving colours, or `condensation`, water droplets on the glass |
 | `touchEffects` | `true` | With effects on, whether touches ripple; `false` turns the ripples off |
 | `base` | — | A skin to build on: another skin's name, or `omarchy` |
+| `name` | from the file name | The skin's name in the theme picker |
 
 A colour written `@name` means the same colour as another key, so a skin built on
 Omarchy can rearrange the theme's colours without fixing them: `"line": "@textDim"`

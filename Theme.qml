@@ -141,8 +141,28 @@ Singleton {
     return out
   }
 
+  // Switches to the skin named, saving it to config.json "skin".
+  function setSkin(name) {
+    let config = {}
+    // Read it afresh, so a change saved by hand a moment ago isn't written over.
+    configFile.reload()
+    try {
+      config = JSON.parse(configFile.text())
+    } catch (error) {
+      console.warn(`Skins: config.json can't be read, so it isn't saved: ${error.message}`)
+      skinName = name
+      return
+    }
+    config.skin = name
+    configFile.setText(JSON.stringify(config, null, 2) + "\n")
+    skinName = name
+  }
+
   FileView {
+    id: configFile
     path: Quickshell.shellPath("config.json")
+    // Read at once, so setSkin() never finds it empty.
+    blockLoading: true
     watchChanges: true
     printErrors: false
     onFileChanged: reload()

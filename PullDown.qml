@@ -28,8 +28,12 @@ Rectangle {
     { icon: "", label: "Lock", run: ["omarchy", "system", "lock"], close: true, confirm: true },
     // Glow's moving background, glass and motion: lit while on. It uses the GPU, so it's off
     // unless chosen.
-    { icon: "\u{F0068}", label: "Effects", effects: true }
+    { icon: "\u{F0068}", label: "Effects", effects: true },
+    { icon: "\u{F03D8}", label: "Themes", themes: true }
   ]
+
+  // The Themes button: shell.qml opens the theme picker.
+  signal themesRequested()
 
   // Follows a finger while dragging, then settles open or shut.
   function follow(stageY) {
@@ -47,6 +51,11 @@ Rectangle {
     // Stays open, to see the change.
     if (control.effects) {
       Fx.setEnabled(!Fx.enabled)
+      return
+    }
+    if (control.themes) {
+      open = false
+      themesRequested()
       return
     }
     if (control.close || control.menu) open = false
