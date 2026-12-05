@@ -116,7 +116,7 @@ Rectangle {
     width: parent.width - 24
     spacing: root.action.detail ? 8 : 14
 
-    Text {
+    ThemeText {
       width: parent.width
       horizontalAlignment: Text.AlignHCenter
       // Shrinks the icon when a short button also has a detail line to fit.
@@ -127,11 +127,11 @@ Rectangle {
         : root.action.status ? root.statusColor
         : root.action.danger ? Theme.danger
         : Theme.text
-      font.family: Theme.font
+      font.family: Theme.iconFont
       font.pixelSize: Theme.iconSize
     }
 
-    Text {
+    ThemeText {
       id: label
       width: parent.width
       horizontalAlignment: Text.AlignHCenter
@@ -142,7 +142,7 @@ Rectangle {
       font.pixelSize: Theme.labelSize
     }
 
-    Text {
+    ThemeText {
       id: detail
       width: parent.width
       visible: !!root.action.detail

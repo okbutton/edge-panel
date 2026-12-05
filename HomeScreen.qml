@@ -69,7 +69,7 @@ SideScreen {
     Repeater {
       model: root.pages
 
-      Text {
+      ThemeText {
         required property var modelData
         required property int index
 
@@ -158,7 +158,7 @@ SideScreen {
     }
   }
 
-  Text {
+  ThemeText {
     anchors.centerIn: parent
     width: parent.width - 200
     visible: root.pages.length === 0

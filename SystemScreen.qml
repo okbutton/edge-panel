@@ -88,7 +88,7 @@ SideScreen {
     Repeater {
       model: root.pageNames
 
-      Text {
+      ThemeText {
         required property string modelData
         required property int index
 
@@ -106,7 +106,7 @@ SideScreen {
       }
     }
 
-    Text {
+    ThemeText {
       anchors.verticalCenter: parent.verticalCenter
       width: parent.width - x
       leftPadding: 20
@@ -159,14 +159,14 @@ SideScreen {
       width: parent.width - 56
       spacing: 4
 
-      Text {
+      ThemeText {
         text: card.title
         color: Theme.textDim
         font.family: Theme.font
         font.pixelSize: 30
       }
 
-      Text {
+      ThemeText {
         width: parent.width
         elide: Text.ElideRight
         text: card.value
@@ -176,7 +176,7 @@ SideScreen {
         font.bold: true
       }
 
-      Text {
+      ThemeText {
         width: parent.width
         elide: Text.ElideRight
         text: card.detail
@@ -212,7 +212,7 @@ SideScreen {
       width: parent.width
       height: labelText.height
 
-      Text {
+      ThemeText {
         id: labelText
         width: parent.width - amountText.width - 16
         elide: Text.ElideRight
@@ -222,7 +222,7 @@ SideScreen {
         font.pixelSize: 26
       }
 
-      Text {
+      ThemeText {
         id: amountText
         anchors.right: parent.right
         text: meter.amount
@@ -364,7 +364,7 @@ SideScreen {
       value: root.network ? `\u{F0045} ${root.rate(root.network.down)}` : ""
       detail: root.network ? `\u{F005D} ${root.rate(root.network.up)}` : ""
 
-      Text {
+      ThemeText {
         id: address
         width: parent.width
         elide: Text.ElideRight
@@ -448,7 +448,7 @@ SideScreen {
           color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.22)
         }
 
-        Text {
+        ThemeText {
           id: processName
           x: 28
           anchors.verticalCenter: parent.verticalCenter
@@ -461,7 +461,7 @@ SideScreen {
           font.bold: true
         }
 
-        Text {
+        ThemeText {
           id: details
           anchors.right: cpuText.left
           anchors.rightMargin: 36
@@ -473,7 +473,7 @@ SideScreen {
           font.pixelSize: 26
         }
 
-        Text {
+        ThemeText {
           id: cpuText
           anchors.right: parent.right
           anchors.rightMargin: 28
@@ -529,7 +529,7 @@ SideScreen {
             color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.22)
           }
 
-          Text {
+          ThemeText {
             x: 28
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width - x - rates.width - 40
@@ -541,7 +541,7 @@ SideScreen {
             font.bold: true
           }
 
-          Text {
+          ThemeText {
             id: rates
             anchors.right: parent.right
             anchors.rightMargin: 28
@@ -556,7 +556,7 @@ SideScreen {
       }
     }
 
-    Text {
+    ThemeText {
       anchors.centerIn: parent
       visible: parent.programs.length === 0
       text: "No network traffic"
@@ -568,7 +568,7 @@ SideScreen {
     }
   }
 
-  Text {
+  ThemeText {
     anchors.centerIn: parent
     visible: !root.info
     text: "Reading…"

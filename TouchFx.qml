@@ -12,7 +12,7 @@ Item {
       if (!active) return
       const at = point.point.position
       Fx.ripple(at.x, at.y)
-      if (Fx.ripples) drop.createObject(root, { cx: at.x, cy: at.y })
+      if (Fx.ripples && Theme.touchEffects) drop.createObject(root, { cx: at.x, cy: at.y })
     }
   }
 

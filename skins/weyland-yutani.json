@@ -1,0 +1,20 @@
+{
+  "background": "#050a07",
+  "surface": "#0c1710",
+  "surfacePressed": "#16402a",
+  "line": "#1f3527",
+  "text": "#9ef5b4",
+  "textDim": "#6fbf86",
+  "accent": "#5cff8f",
+  "danger": "#ff4a3d",
+  "glowA": "#6fc7b5",
+  "glowB": "#c3e88d",
+  "font": "DepartureMono Nerd Font",
+  "labelSize": 30,
+  "detailSize": 22,
+  "iconSize": 66,
+  "uppercase": true,
+  "textGlow": 1,
+  "backdrop": "condensation",
+  "touchEffects": false
+}

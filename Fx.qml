@@ -77,7 +77,7 @@ Singleton {
 
   function ripple(x, y, strength) {
     wake()
-    if (!ripples) return
+    if (!ripples || !Theme.touchEffects) return
     const r = Qt.vector4d(x, y, clock, strength ?? 1)
     switch (nextRipple) {
       case 0: r0 = r; break

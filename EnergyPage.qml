@@ -68,7 +68,7 @@ Item {
           color: card.dot
         }
 
-        Text {
+        ThemeText {
           text: card.title
           color: Theme.textDim
           font.family: Theme.font
@@ -76,7 +76,7 @@ Item {
         }
       }
 
-      Text {
+      ThemeText {
         text: card.value
         color: Theme.text
         font.family: Theme.font
@@ -84,7 +84,7 @@ Item {
         font.bold: true
       }
 
-      Text {
+      ThemeText {
         visible: text !== ""
         text: card.detail
         color: Theme.textDim
@@ -149,7 +149,7 @@ Item {
     Pixels {}
     GlassFace {}
 
-    Text {
+    ThemeText {
       id: chartTitle
       x: 32
       y: 22
@@ -159,7 +159,7 @@ Item {
       font.pixelSize: 30
     }
 
-    Text {
+    ThemeText {
       anchors.right: parent.right
       anchors.rightMargin: 32
       y: 22
@@ -215,7 +215,7 @@ Item {
               }
             }
 
-            Text {
+            ThemeText {
               visible: hour.index % 3 === 0
               anchors.top: parent.bottom
               anchors.topMargin: 10
@@ -231,7 +231,7 @@ Item {
     }
   }
 
-  Text {
+  ThemeText {
     anchors.centerIn: parent
     visible: root.sources.length === 0
     text: "Loading energy…"

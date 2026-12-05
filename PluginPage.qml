@@ -75,7 +75,7 @@ Item {
     }
   }
 
-  Text {
+  ThemeText {
     anchors.centerIn: parent
     visible: root.actions.length === 0
     text: root.page.live ? "Nothing to show" : "No controls on this page"

@@ -81,7 +81,7 @@ Rectangle {
     anchors.margins: 28
     spacing: 22
 
-    Text {
+    ThemeText {
       width: parent.width
       elide: Text.ElideRight
       text: root.player ? (root.player.trackTitle || "Unknown track") : "Nothing playing"
@@ -91,7 +91,7 @@ Rectangle {
       font.bold: true
     }
 
-    Text {
+    ThemeText {
       width: parent.width
       elide: Text.ElideRight
       text: root.player ? (root.player.trackArtist || root.player.identity) : " "
@@ -147,11 +147,11 @@ Rectangle {
             glow: transportButton.modelData.main && root.player && root.player.isPlaying ? 0.7 : 0
           }
 
-          Text {
+          ThemeText {
             anchors.centerIn: parent
             text: parent.modelData.icon
             color: Theme.accent
-            font.family: Theme.font
+            font.family: Theme.iconFont
             font.pixelSize: 60
           }
 
@@ -170,13 +170,13 @@ Rectangle {
       width: parent.width
       height: 110
 
-      Text {
+      ThemeText {
         id: volumeIcon
         anchors.verticalCenter: parent.verticalCenter
         width: 96
         text: ""
         color: Theme.text
-        font.family: Theme.font
+        font.family: Theme.iconFont
         font.pixelSize: 56
       }
 
@@ -228,7 +228,7 @@ Rectangle {
           }
         }
 
-        Text {
+        ThemeText {
           anchors.centerIn: parent
           text: Math.round(root.volume * 100) + "%"
           color: Theme.text

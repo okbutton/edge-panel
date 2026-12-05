@@ -1,7 +1,9 @@
 import QtQuick
 
-// The panel's background: the aurora shader, rendered small into a texture that is shown
-// stretched to fill the panel and that glass tiles sample to see what's behind them.
+// The panel's background: a shader rendered small into a texture that is shown stretched to
+// fill the panel and that glass tiles sample to see what's behind them. The skin's
+// "backdrop" picks it: the aurora, or for "condensation" a fogged-up pane (its droplets
+// are drawn over the whole panel by Condensation.qml).
 Item {
   id: root
 
@@ -28,7 +30,7 @@ Item {
     readonly property vector4d r2: Fx.r2
     readonly property vector4d r3: Fx.r3
 
-    fragmentShader: Qt.resolvedUrl("shaders/aurora.frag.qsb")
+    fragmentShader: Qt.resolvedUrl(Theme.condensation ? "shaders/mist.frag.qsb" : "shaders/aurora.frag.qsb")
   }
 
   ShaderEffectSource {

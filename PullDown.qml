@@ -108,7 +108,7 @@ Rectangle {
     width: 1480
     height: parent.height - grip.height - 44
 
-    Text {
+    ThemeText {
       id: workspacesTitle
       text: "Workspaces"
       color: Theme.textDim
@@ -172,7 +172,7 @@ Rectangle {
             glow: workspaceTile.current ? 1 : workspaceTile.visibleElsewhere ? 0.35 : 0
           }
 
-          Text {
+          ThemeText {
             anchors.centerIn: parent
             text: parent.modelData
             color: parent.current ? Theme.background : Theme.text
@@ -191,7 +191,7 @@ Rectangle {
       }
     }
 
-    Text {
+    ThemeText {
       id: systemTitle
       anchors.top: workspaces.bottom
       anchors.topMargin: 24

@@ -198,13 +198,13 @@ PanelWindow {
         easing.type: Easing.OutQuint
       }
 
-      Text {
+      ThemeText {
         id: appIcon
         x: 32
         anchors.verticalCenter: parent.verticalCenter
         text: win.plugin.icon || ""
         color: Theme.accent
-        font.family: Theme.font
+        font.family: Theme.iconFont
         font.pixelSize: 52
         scale: 0.4 + 0.6 * header.swap
         rotation: (1 - header.swap) * -90
@@ -223,7 +223,7 @@ PanelWindow {
         }
       }
 
-      Text {
+      ThemeText {
         id: appName
         anchors.left: appIcon.right
         anchors.leftMargin: 20
@@ -237,7 +237,7 @@ PanelWindow {
         transform: Translate { x: (1 - header.swap) * -40 }
       }
 
-      Text {
+      ThemeText {
         anchors.left: appName.right
         anchors.leftMargin: 28
         anchors.right: pill.left
@@ -267,7 +267,7 @@ PanelWindow {
         onClicked: pullDown.open = true
       }
 
-      Text {
+      ThemeText {
         id: pageTitle
         anchors.right: dots.left
         anchors.rightMargin: 28
@@ -335,14 +335,14 @@ PanelWindow {
       }
 
       // Opens the Home Assistant screen.
-      Text {
+      ThemeText {
         id: homeButton
         anchors.right: systemButton.left
         anchors.rightMargin: 44
         anchors.verticalCenter: parent.verticalCenter
         text: "\u{F02DC}"
         color: Theme.textDim
-        font.family: Theme.font
+        font.family: Theme.iconFont
         font.pixelSize: 48
 
         MouseArea {
@@ -353,14 +353,14 @@ PanelWindow {
       }
 
       // Opens the System screen.
-      Text {
+      ThemeText {
         id: systemButton
         anchors.right: parent.right
         anchors.rightMargin: 32
         anchors.verticalCenter: parent.verticalCenter
         text: "\u{F061A}"
         color: Theme.textDim
-        font.family: Theme.font
+        font.family: Theme.iconFont
         font.pixelSize: 48
 
         MouseArea {
@@ -450,6 +450,14 @@ PanelWindow {
       windows: edgeWindows
       width: parent.width
       height: parent.height
+    }
+
+    // With effects on and a condensation skin, on top of everything: water droplets on the
+    // glass. It takes no touches.
+    Loader {
+      anchors.fill: parent
+      active: Fx.enabled && Theme.condensation
+      sourceComponent: Condensation {}
     }
 
     // With effects on, on top of everything: water ripples where touched. It doesn't take

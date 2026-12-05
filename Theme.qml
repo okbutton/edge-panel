@@ -23,6 +23,11 @@ Singleton {
     accent: "#e68e0d",
     danger: "#D35F5F",
     font: "JetBrainsMono Nerd Font",
+    // Icons need a Nerd Font; a skin with a plain text font keeps one here.
+    iconFont: "@font",
+    // Lettering: all in capitals, and a glow around it in the accent colour, 0 to 1.
+    uppercase: false,
+    textGlow: 0,
     radius: 20,
     gap: 16,
     labelSize: 32,
@@ -35,7 +40,11 @@ Singleton {
     glow: 1,
     // The effects background's moving colours, beside the accent.
     glowA: "#2e4a7a",
-    glowB: "#6b3f7f"
+    glowB: "#6b3f7f",
+    // With effects on: the background drawn behind everything, "aurora" (moving colour)
+    // or "condensation" (water droplets on the glass), and whether touches ripple.
+    backdrop: "aurora",
+    touchEffects: true
   })
 
   // A skin's value for key, or the default. A value of "@name" means "the same as name",
@@ -80,6 +89,11 @@ Singleton {
   readonly property color glowB: value("glowB")
 
   readonly property string font: value("font")
+  readonly property string iconFont: value("iconFont")
+  readonly property bool uppercase: value("uppercase") === true
+  readonly property real textGlow: Math.max(0, Math.min(1, Number(value("textGlow")) || 0))
+  readonly property bool condensation: value("backdrop") === "condensation"
+  readonly property bool touchEffects: value("touchEffects") !== false
   readonly property int radius: value("radius")
   readonly property int gap: value("gap")
   readonly property int labelSize: value("labelSize")

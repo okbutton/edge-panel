@@ -125,9 +125,11 @@ per inch, against 109 for a 27" 1440p monitor).
 ### Skins
 
 A skin is a JSON file in `skins/`, named in `config.json` without its `.json`. Switching
-skins, or editing the one in use, changes the panel at once. Four come with it:
-`matte-black` (the default), `paper` (light), `high-contrast`, and `pixel`, a pixel-art
-look in your Omarchy theme's colours. `pixel` uses the
+skins, or editing the one in use, changes the panel at once. Five come with it:
+`matte-black` (the default), `paper` (light), `high-contrast`, `pixel`, a pixel-art
+look in your Omarchy theme's colours, and `weyland-yutani`, in the Weyland-Yutani Omarchy
+theme's green phosphor and console font (Departure Mono, as for `pixel`) in glowing capitals, and with effects on,
+condensation on the glass in place of the moving colours, and no touch ripples. `pixel` uses the
 [Departure Mono Nerd Font](https://github.com/ryanoasis/nerd-fonts/releases); install it
 to `~/.local/share/fonts` and restart the panel, as Qt only sees new fonts at start.
 
@@ -144,7 +146,10 @@ Black:
 | `textDim` | `#8a8a8d` | Secondary text, idle icons |
 | `accent` | `#e68e0d` | Active buttons, the current tab, graphs |
 | `danger` | `#D35F5F` | Buttons that need a second tap |
-| `font` | `JetBrainsMono Nerd Font` | All text. Use a Nerd Font, which has the icons |
+| `font` | `JetBrainsMono Nerd Font` | All text. A Nerd Font has the icons too |
+| `iconFont` | `@font` | Icons. Set a Nerd Font here when `font` is a plain text font |
+| `uppercase` | `false` | `true` shows all text in capitals |
+| `textGlow` | `0` | A glow around text in the accent colour, like a phosphor screen's, `0` to `1` |
 | `radius` | `20` | Corner rounding, in Edge pixels |
 | `gap` | `16` | Space between buttons |
 | `labelSize`, `detailSize`, `iconSize` | `32`, `26`, `72` | Text and icon sizes |
@@ -153,6 +158,8 @@ Black:
 | `shadowColor` | `@line` | The shadow's colour |
 | `pixelCorners` | `false` | `true` steps each corner in by one border width, pixel-art style |
 | `glow` | `1` | How strongly lit buttons glow, `0` to `1`; `0` turns the glow off |
+| `backdrop` | `aurora` | With effects on: `aurora`, the moving colours, or `condensation`, water droplets on the glass |
+| `touchEffects` | `true` | With effects on, whether touches ripple; `false` turns the ripples off |
 | `base` | — | A skin to build on: another skin's name, or `omarchy` |
 
 A colour written `@name` means the same colour as another key, so a skin built on
@@ -180,6 +187,10 @@ script. Off, the default, nothing below runs and the panel looks and costs as it
 
 - **Moving background**: slow domain-warped noise in the theme's colours
   (`shaders/aurora.frag`), rendered at a quarter of the panel's size, so it costs very little.
+- **Or condensation**, for a skin with `"backdrop": "condensation"`: a misty pane behind
+  (`shaders/mist.frag`), and over everything, droplets on the glass (`Condensation.qml`,
+  `shaders/condensation.frag`): beads that grow and evaporate, and now and then a drop that
+  runs down in fits and starts, wiping a clear trail. It only draws; touches pass through.
 - **Glass tiles**: every button and card is a pane of glass (`Glass.qml`, `shaders/glass.frag`)
   that blurs, magnifies and bends the background at its rounded edges. It has a lit rim and a
   soft shadow; when it's on, its border glows. Touching it sends soft ripples out from your

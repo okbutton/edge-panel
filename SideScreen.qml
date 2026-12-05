@@ -46,13 +46,13 @@ Rectangle {
     width: parent.width
     height: 92
 
-    Text {
+    ThemeText {
       id: back
       x: 32
       anchors.verticalCenter: parent.verticalCenter
       text: "\u{F0141}"
       color: Theme.textDim
-      font.family: Theme.font
+      font.family: Theme.iconFont
       font.pixelSize: 56
 
       MouseArea {
@@ -62,7 +62,7 @@ Rectangle {
       }
     }
 
-    Text {
+    ThemeText {
       id: titleText
       anchors.left: back.right
       anchors.leftMargin: 16

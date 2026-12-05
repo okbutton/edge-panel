@@ -30,6 +30,7 @@ ShaderEffect {
   property bool shadow: true
 
   function press(x, y) {
+    if (!Theme.touchEffects) return
     pressAt = Qt.point(x, y)
     pressAnimation.restart()
   }
