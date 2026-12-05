@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Effects
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
@@ -48,7 +49,7 @@ PanelWindow {
   // The plain background. With effects on, the backdrop draws it instead.
   Rectangle {
     anchors.fill: parent
-    visible: !Fx.enabled
+    visible: !Fx.showBackdrop
     color: Theme.panelBackground
   }
 
@@ -132,6 +133,7 @@ PanelWindow {
     function menu(): void { edgeWindows.openMenu() }
     function home(open: bool): void { homeScreen.open = open }
     function homePage(index: int): void { homeScreen.show(index) }
+    function homeShowing(): int { return homeScreen.currentPage }
     function system(open: bool): void { systemScreen.open = open }
     function systemPage(index: int): void { systemScreen.show(index) }
     function effects(on: bool): void { Fx.setEnabled(on) }
@@ -158,7 +160,7 @@ PanelWindow {
     Loader {
       id: backdrop
       anchors.fill: parent
-      active: Fx.enabled
+      active: Fx.showBackdrop
       sourceComponent: Backdrop {}
       onItemChanged: Fx.backdrop = item ? item.texture : null
     }
@@ -181,6 +183,21 @@ PanelWindow {
       opacity: stage.appOpacity
       visible: opacity > 0
 
+      // With effects on, the app's name slides in when focus moves to another app.
+      property real swap: 1
+      readonly property string appName: win.plugin.name
+      onAppNameChanged: if (Fx.enabled) swapIn.restart()
+
+      NumberAnimation {
+        id: swapIn
+        target: header
+        property: "swap"
+        from: 0
+        to: 1
+        duration: 520
+        easing.type: Easing.OutQuint
+      }
+
       Text {
         id: appIcon
         x: 32
@@ -189,6 +206,21 @@ PanelWindow {
         color: Theme.accent
         font.family: Theme.font
         font.pixelSize: 52
+        scale: 0.4 + 0.6 * header.swap
+        rotation: (1 - header.swap) * -90
+        opacity: header.swap
+
+        // With effects on, it glows in the accent colour.
+        layer.enabled: Fx.enabled
+        layer.effect: MultiEffect {
+          shadowEnabled: true
+          shadowColor: Theme.accent
+          shadowBlur: 1
+          shadowOpacity: 0.9
+          shadowHorizontalOffset: 0
+          shadowVerticalOffset: 0
+          blurMax: 24
+        }
       }
 
       Text {
@@ -201,6 +233,8 @@ PanelWindow {
         font.family: Theme.font
         font.pixelSize: 44
         font.bold: true
+        opacity: header.swap
+        transform: Translate { x: (1 - header.swap) * -40 }
       }
 
       Text {
@@ -261,7 +295,41 @@ PanelWindow {
             width: 22
             height: 22
             radius: 11
-            color: index === pager.currentIndex ? Theme.accent : Theme.line
+            // With effects on, the drop below marks the page instead.
+            color: index === pager.currentIndex && !Fx.enabled ? Theme.accent : Theme.line
+          }
+        }
+      }
+
+      // With effects on, a drop of the accent colour that follows the swipe, stretching as it
+      // moves between the dots. Laid over them, outside the Row so it isn't placed as a dot.
+      Item {
+        x: dots.x
+        y: dots.y
+        width: dots.width
+        height: dots.height
+        visible: Fx.enabled && win.plugin.pages.length > 1
+
+        Rectangle {
+          readonly property real position: pager.width > 0
+            ? Math.max(0, Math.min(win.plugin.pages.length - 1, pager.contentX / pager.width)) : 0
+          readonly property real stretch: Math.sin((position % 1) * Math.PI)
+
+          x: position * 36 - stretch * 4
+          y: (22 - height) / 2
+          width: 22 + stretch * 36
+          height: 22 - stretch * 6
+          radius: height / 2
+          color: Theme.accent
+
+          layer.enabled: parent.visible
+          layer.effect: MultiEffect {
+            shadowEnabled: true
+            shadowColor: Theme.accent
+            shadowBlur: 0.8
+            shadowHorizontalOffset: 0
+            shadowVerticalOffset: 0
+            blurMax: 16
           }
         }
       }
@@ -323,6 +391,8 @@ PanelWindow {
       model: win.plugin.pages
       opacity: stage.appOpacity
       visible: opacity > 0
+      // With effects on, it sinks back as a screen comes over it.
+      scale: Fx.enabled ? 1 - 0.06 * stage.covered : 1
 
       delegate: Item {
         id: pageItem
@@ -331,6 +401,19 @@ PanelWindow {
 
         width: pager.width
         height: pager.height
+
+        // With effects on, how far this page is from the middle, in pages: it turns, shrinks
+        // and fades away from it like a card being turned over.
+        readonly property real offset: Fx.enabled && Fx.tilt && pager.width > 0
+          ? Math.max(-1, Math.min(1, (x - pager.contentX) / pager.width)) : 0
+
+        transform: Rotation {
+          origin.x: pageItem.offset > 0 ? 0 : pageItem.width
+          origin.y: pageItem.height / 2
+          axis { x: 0; y: 1; z: 0 }
+          angle: pageItem.offset * -38
+        }
+        opacity: 1 - Math.abs(offset) * 0.7
 
         PluginPage {
           x: pager.inset

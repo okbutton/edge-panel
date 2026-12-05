@@ -55,7 +55,8 @@ Rectangle {
 
   Behavior on y {
     enabled: !root.dragging
-    NumberAnimation { duration: 180; easing.type: Easing.OutCubic }
+    // Slower and softer with effects on.
+    NumberAnimation { duration: Fx.enabled ? 320 : 180; easing.type: Fx.enabled ? Easing.OutQuint : Easing.OutCubic }
   }
 
   Process {
@@ -140,6 +141,11 @@ Rectangle {
           color: Fx.enabled ? "transparent" : current ? Theme.accent : Theme.surface
           border.color: visibleElsewhere && !current ? Theme.accent : Theme.line
           border.width: Fx.enabled ? 0 : Theme.borderWidth + 1
+          scale: Fx.enabled && wsTap.pressed ? 0.95 : 1
+          Behavior on scale {
+            enabled: Fx.enabled
+            SpringAnimation { spring: 6; damping: 0.28; epsilon: 0.002 }
+          }
           Pixels {}
 
           GlassFace {

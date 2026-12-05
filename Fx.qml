@@ -122,9 +122,17 @@ Singleton {
   }
 
   onGpuAwareChanged: if (!gpuAware) eco = false
-  onEnabledChanged: if (!enabled) {
+  // Whether the backdrop is loaded. It goes a moment after effects are turned off, once the
+  // glass that samples it has gone, so no glass is left drawing without it.
+  property bool showBackdrop: false
+  onEnabledChanged: {
+    if (enabled) {
+      showBackdrop = true
+      return
+    }
     eco = false
     awake = false
+    Qt.callLater(() => { if (!enabled) showBackdrop = false })
   }
 
   FrameAnimation {

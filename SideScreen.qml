@@ -30,11 +30,13 @@ Rectangle {
   x: dragging ? dragX : (open ? 0 : width)
   visible: x < width
   // See-through: the window's own background is behind, so none of its own.
-  color: Theme.seeThrough ? "transparent" : Theme.background
+  // With effects on, the moving background behind shows through.
+  color: Theme.seeThrough || Fx.enabled ? "transparent" : Theme.background
 
   Behavior on x {
     enabled: !root.dragging
-    NumberAnimation { duration: 180; easing.type: Easing.OutCubic }
+    // Slower and softer with effects on.
+    NumberAnimation { duration: Fx.enabled ? 320 : 180; easing.type: Fx.enabled ? Easing.OutQuint : Easing.OutCubic }
   }
 
   Item {

@@ -17,6 +17,10 @@ Item {
   readonly property var actions: page.live ? liveActions : (page.actions || [])
   readonly property int rows: page.live ? (actions.length <= 5 ? 1 : 2) : gridRows
   readonly property int columns: page.live ? Math.max(1, Math.ceil(actions.length / rows)) : gridColumns
+  // With effects on, buttons rise in when the page is first built, not each time a live
+  // page refreshes.
+  property bool settled: false
+  Timer { interval: 1200; running: true; onTriggered: root.settled = true }
 
   Process {
     id: live
@@ -58,9 +62,13 @@ Item {
 
       ActionButton {
         required property var modelData
+        required property int index
 
         action: modelData
         glowLayer: glows
+        // Sweeps in from the top-left corner.
+        enterDelay: 30 * (index % root.columns + Math.floor(index / root.columns))
+        animateIn: Fx.enabled && !root.settled
         width: (grid.width - (root.columns - 1) * grid.spacing) / root.columns
         height: (grid.height - (root.rows - 1) * grid.spacing) / root.rows
       }

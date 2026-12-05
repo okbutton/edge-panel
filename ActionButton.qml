@@ -34,6 +34,32 @@ Rectangle {
   }
 
   radius: Theme.radius
+  // With effects on: a delay before it rises into place when its page appears, so a page
+  // cascades in.
+  property int enterDelay: 0
+  property bool animateIn: false
+  property real entered: animateIn ? 0 : 1
+  // How far below its place it is while rising in; its glow follows.
+  readonly property real rise: (1 - entered) * 46
+
+  opacity: entered
+  transform: Translate { y: root.rise }
+  // With effects on, it gives under a finger and springs back.
+  scale: Fx.enabled && touch.pressed ? 0.95 : 1
+
+  Behavior on scale {
+    enabled: Fx.enabled
+    SpringAnimation { spring: 6; damping: 0.28; epsilon: 0.002 }
+  }
+
+  SequentialAnimation {
+    running: root.animateIn
+    // Glass follows where its box is only while frames are running.
+    ScriptAction { script: Fx.wake() }
+    PauseAnimation { duration: root.enterDelay }
+    NumberAnimation { target: root; property: "entered"; to: 1; duration: 460; easing.type: Easing.OutBack; easing.overshoot: 1.6 }
+  }
+
   // With effects on, the glass below is its face instead.
   color: Fx.enabled ? "transparent" : armed ? Theme.danger : touch.pressed ? Theme.surfacePressed : Theme.surface
   border.color: action.active || touch.pressed ? (action.danger ? Theme.danger : Theme.accent) : Theme.line

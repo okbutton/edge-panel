@@ -123,6 +123,11 @@ Rectangle {
           border.color: Theme.line
           border.width: 0
           opacity: root.player ? 1 : 0.4
+          scale: Fx.enabled && tap.pressed ? 0.93 : 1
+          Behavior on scale {
+            enabled: Fx.enabled
+            SpringAnimation { spring: 6; damping: 0.28; epsilon: 0.002 }
+          }
 
           GlassFace {
             id: buttonGlass

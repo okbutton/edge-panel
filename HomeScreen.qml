@@ -15,6 +15,8 @@ SideScreen {
   // The page asked for, until the pager can show it: it can't move while the screen is
   // shut, and Home Assistant's pages may not have loaded yet.
   property int pendingPage: -1
+  // The page showing.
+  readonly property int currentPage: pager.currentIndex
 
   function show(index) {
     open = true

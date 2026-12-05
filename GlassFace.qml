@@ -24,7 +24,8 @@ Loader {
   }
 
   z: -1
-  active: Fx.enabled
+  // Only once the backdrop it samples is there.
+  active: Fx.enabled && !!Fx.backdrop
   sourceComponent: Glass {
     box: face.box
     beneath: face.beneath
