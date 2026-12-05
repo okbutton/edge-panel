@@ -32,7 +32,10 @@ Singleton {
     shadow: 0,
     pixelCorners: false,
     shadowColor: "@line",
-    glow: 1
+    glow: 1,
+    // The effects background's moving colours, beside the accent.
+    glowA: "#2e4a7a",
+    glowB: "#6b3f7f"
   })
 
   // A skin's value for key, or the default. A value of "@name" means "the same as name",
@@ -73,6 +76,8 @@ Singleton {
   readonly property color accent: value("accent")
   readonly property color danger: value("danger")
   readonly property color shadowColor: value("shadowColor")
+  readonly property color glowA: value("glowA")
+  readonly property color glowB: value("glowB")
 
   readonly property string font: value("font")
   readonly property int radius: value("radius")
@@ -114,7 +119,9 @@ Singleton {
       text: c.foreground,
       textDim: c.light_foreground,
       accent: c.accent,
-      danger: c.red
+      danger: c.red,
+      glowA: c.blue || c.cyan,
+      glowB: c.magenta !== c.blue ? c.magenta : c.green
     }
     for (const key in out) if (!out[key]) delete out[key]
     return out

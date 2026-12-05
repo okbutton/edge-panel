@@ -45,8 +45,10 @@ PanelWindow {
   WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
   WlrLayershell.namespace: "edge-panel"
 
+  // The plain background. With effects on, the backdrop draws it instead.
   Rectangle {
     anchors.fill: parent
+    visible: !Fx.enabled
     color: Theme.panelBackground
   }
 
@@ -148,7 +150,18 @@ PanelWindow {
       homeScreen.visible ? 1 - homeScreen.x / width : 0,
       systemScreen.visible ? 1 - systemScreen.x / width : 0,
       pullDown.visible ? 1 + pullDown.y / height : 0)
-    readonly property real appOpacity: Theme.seeThrough ? 1 - covered : 1
+    readonly property real appOpacity: Theme.seeThrough || Fx.enabled ? 1 - covered : 1
+
+    Component.onCompleted: Fx.stage = stage
+
+    // With effects on: the moving background, which glass tiles also sample.
+    Loader {
+      id: backdrop
+      anchors.fill: parent
+      active: Fx.enabled
+      sourceComponent: Backdrop {}
+      onItemChanged: Fx.backdrop = item ? item.texture : null
+    }
 
     // With a see-through background the header stays solid: Omarchy's bar runs on every
     // monitor, the Edge included, and sits just behind it.
@@ -354,6 +367,14 @@ PanelWindow {
       windows: edgeWindows
       width: parent.width
       height: parent.height
+    }
+
+    // With effects on, on top of everything: water ripples where touched. It doesn't take
+    // the touches.
+    Loader {
+      anchors.fill: parent
+      active: Fx.enabled
+      sourceComponent: TouchFx {}
     }
   }
 }

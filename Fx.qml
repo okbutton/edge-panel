@@ -47,6 +47,8 @@ Singleton {
   // Turns the effects on or off, saving the choice to config.json "effects.enabled".
   function setEnabled(on) {
     let config = {}
+    // Read it afresh, so a change saved by hand a moment ago isn't written over.
+    configFile.reload()
     try {
       config = JSON.parse(configFile.text())
     } catch (error) {
