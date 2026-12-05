@@ -12,10 +12,25 @@ SideScreen {
   // Energy comes first, when Home Assistant's energy dashboard is set up.
   readonly property var pages: (home.showEnergy ? [{ name: "Energy", energy: true }] : []).concat(home.pages)
 
+  // The page asked for, until the pager can show it: it can't move while the screen is
+  // shut, and Home Assistant's pages may not have loaded yet.
+  property int pendingPage: -1
+
   function show(index) {
     open = true
-    pager.positionViewAtIndex(index, ListView.Beginning)
+    pendingPage = index
+    showPending()
   }
+
+  function showPending() {
+    if (pendingPage < 0 || pendingPage >= pager.count || !visible || !pager.visible) return
+    pager.currentIndex = pendingPage
+    pager.positionViewAtIndex(pendingPage, ListView.Beginning)
+    pendingPage = -1
+  }
+
+  onVisibleChanged: if (visible) Qt.callLater(showPending)
+  onOpenChanged: if (!open) pendingPage = -1
 
   title: "Home"
   icon: "\u{F02DC}"
@@ -65,13 +80,14 @@ SideScreen {
     // glow isn't cut off square by its clipping. Each page is inset by as much.
     anchors.fill: parent
     anchors.margins: -28
-    anchors.topMargin: -32
+    anchors.topMargin: -40
     orientation: ListView.Horizontal
     snapMode: ListView.SnapOneItem
     highlightRangeMode: ListView.StrictlyEnforceRange
     boundsBehavior: Flickable.StopAtBounds
     clip: true
     model: root.pages
+    onCountChanged: Qt.callLater(root.showPending)
 
     delegate: Item {
       required property var modelData
@@ -82,7 +98,7 @@ SideScreen {
       Loader {
         anchors.fill: parent
         anchors.margins: 28
-        anchors.topMargin: 32
+        anchors.topMargin: 40
         sourceComponent: parent.modelData.energy ? energyPage : buttonPage
       }
 
@@ -95,22 +111,31 @@ SideScreen {
       Component {
         id: buttonPage
 
-        Grid {
-          id: grid
+        Item {
+          // The buttons' glows, behind every button.
+          Item {
+            id: glows
+            anchors.fill: grid
+          }
 
-          columns: root.gridColumns
-          spacing: Theme.gap
+          Grid {
+            id: grid
+            anchors.fill: parent
+            columns: root.gridColumns
+            spacing: Theme.gap
 
-          Repeater {
-            model: modelData.actions
+            Repeater {
+              model: modelData.actions
 
-            ActionButton {
-              required property var modelData
+              ActionButton {
+                required property var modelData
 
-              action: modelData
-              onTriggered: root.home.press(modelData)
-              width: (grid.width - (root.gridColumns - 1) * grid.spacing) / root.gridColumns
-              height: (grid.height - (root.gridRows - 1) * grid.spacing) / root.gridRows
+                action: modelData
+                glowLayer: glows
+                onTriggered: root.home.press(modelData)
+                width: (grid.width - (root.gridColumns - 1) * grid.spacing) / root.gridColumns
+                height: (grid.height - (root.gridRows - 1) * grid.spacing) / root.gridRows
+              }
             }
           }
         }

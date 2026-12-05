@@ -7,6 +7,8 @@ Rectangle {
 
   required property var action
   property bool armed: false
+  // Where its glow is drawn: see GlowEdge.
+  property Item glowLayer: null
 
   // After any second tap; the plugin's own keys, run or hypr have been sent by then.
   signal triggered()
@@ -19,10 +21,13 @@ Rectangle {
   function trigger() {
     if (action.confirm && !armed) {
       armed = true
+      Plugins.arm(action.label, 3000)
+      disarm.interval = 3000
       disarm.restart()
       return
     }
     armed = false
+    Plugins.disarm(action.label)
     const command = Plugins.command(action)
     if (command) Quickshell.execDetached(command)
     triggered()
@@ -37,6 +42,8 @@ Rectangle {
   // Lit when on, and while its work is under way or waiting on you. It holds still rather
   // than breathing, so a busy agent doesn't keep the panel redrawing.
   GlowEdge {
+    box: root
+    beneath: root.glowLayer
     color: root.armed || root.action.danger || root.action.status === "blocked" ? Theme.danger : Theme.accent
     glow: root.armed || root.action.active ? 1
       : root.action.status === "working" || root.action.status === "blocked" ? 0.6
@@ -47,7 +54,19 @@ Rectangle {
   Timer {
     id: disarm
     interval: 3000
-    onTriggered: root.armed = false
+    onTriggered: {
+      root.armed = false
+      Plugins.disarm(root.action.label)
+    }
+  }
+
+  // Rebuilt while waiting for its second tap: carry on waiting for the time left.
+  Component.onCompleted: {
+    const left = Plugins.armedFor(action.label)
+    if (!action.confirm || left <= 0) return
+    armed = true
+    disarm.interval = left
+    disarm.restart()
   }
 
   Column {

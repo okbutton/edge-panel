@@ -26,8 +26,9 @@ void main() {
   vec2 c = boxSize * 0.5;
   float d = sdRoundBox(p - c, c, radius);
   // Bright against the edge, fading over about a centimetre.
-  float halo = exp(-max(d, 0.0) / 14.0) * strength * 0.55 * smoothstep(-1.0, 1.0, d);
+  float a = exp(-max(d, 0.0) / 14.0) * strength * 0.45 * smoothstep(-1.0, 1.0, d);
   // Fades out before the item's edge, so it never ends in a hard line.
-  halo *= 1.0 - smoothstep(margin * 0.75, margin, d);
-  fragColor = vec4(color.rgb * halo, halo * 0.6) * qt_Opacity;
+  a *= 1.0 - smoothstep(margin * 0.75, margin, d);
+  // Premultiplied, as Qt and the compositor expect: colour never brighter than alpha.
+  fragColor = vec4(color.rgb * a, a) * qt_Opacity;
 }

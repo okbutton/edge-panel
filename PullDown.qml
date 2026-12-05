@@ -107,6 +107,12 @@ Rectangle {
       font.bold: true
     }
 
+    // The workspaces' glows, behind every workspace.
+    Item {
+      id: workspaceGlows
+      anchors.fill: workspaces
+    }
+
     Row {
       id: workspaces
       anchors.top: workspacesTitle.bottom
@@ -119,6 +125,7 @@ Rectangle {
         model: [1, 2, 3, 4, 5, 6]
 
         Rectangle {
+          id: workspaceTile
           required property int modelData
           // The focused window's workspace: touching the Edge focuses the Edge's own monitor.
           readonly property bool current: !!Hyprland.activeToplevel && !!Hyprland.activeToplevel.workspace
@@ -135,7 +142,9 @@ Rectangle {
           Pixels {}
 
           GlowEdge {
-            glow: parent.current ? 1 : parent.visibleElsewhere ? 0.35 : 0
+            box: workspaceTile
+            beneath: workspaceGlows
+            glow: workspaceTile.current ? 1 : workspaceTile.visibleElsewhere ? 0.35 : 0
           }
 
           Text {
@@ -166,6 +175,12 @@ Rectangle {
       font.bold: true
     }
 
+    // The controls' glows, behind every control.
+    Item {
+      id: systemGlows
+      anchors.fill: system
+    }
+
     Grid {
       id: system
       anchors.top: systemTitle.bottom
@@ -183,6 +198,7 @@ Rectangle {
 
           // ActionButton runs commands itself; route through press() for the menu and toggles.
           action: Object.assign({}, modelData, { run: null, active: !!root.toggles[modelData.toggle] })
+          glowLayer: systemGlows
           onTriggered: root.press(modelData)
           width: (system.width - 3 * system.spacing) / 4
           height: (system.height - system.spacing) / 2

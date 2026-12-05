@@ -98,6 +98,26 @@ function wtypeArgs(chord) {
   return args
 }
 
+// The button waiting for its second tap, by label, and when it gives up. Kept here rather
+// than in the button, as a live page rebuilds its buttons when their details change, and
+// a rebuilt button with the same label picks it up.
+let armedLabel = ""
+let armedUntil = 0
+
+function arm(label, ms) {
+  armedLabel = label || ""
+  armedUntil = Date.now() + ms
+}
+
+function disarm(label) {
+  if (armedLabel === (label || "")) armedLabel = ""
+}
+
+// Milliseconds the button with this label has left to be tapped again, or 0.
+function armedFor(label) {
+  return label && label === armedLabel ? Math.max(0, armedUntil - Date.now()) : 0
+}
+
 function command(action) {
   if (action.keys) return wtypeArgs(action.keys)
   if (action.hypr) return ["hyprctl", "dispatch", action.hypr]

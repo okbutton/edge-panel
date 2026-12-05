@@ -41,6 +41,12 @@ Item {
     onTriggered: live.running = true
   }
 
+  // The buttons' glows, behind every button.
+  Item {
+    id: glows
+    anchors.fill: grid
+  }
+
   Grid {
     id: grid
     anchors.fill: parent
@@ -54,6 +60,7 @@ Item {
         required property var modelData
 
         action: modelData
+        glowLayer: glows
         width: (grid.width - (root.columns - 1) * grid.spacing) / root.columns
         height: (grid.height - (root.rows - 1) * grid.spacing) / root.rows
       }

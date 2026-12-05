@@ -186,8 +186,14 @@ and fill it in:
 }
 ```
 
-`home.json` is ignored by git, so the token stays on your machine. Changes apply as soon
-as it's saved.
+`home.json` is ignored by git, so the token stays on your machine. Make it readable only
+by you, as the token controls your whole home:
+
+```sh
+chmod 600 ~/edge-panel/home.json
+```
+
+Changes apply as soon as it's saved.
 
 ### Energy
 

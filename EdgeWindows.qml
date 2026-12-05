@@ -21,6 +21,7 @@ Scope {
   }
 
   function openMenu() {
+    if (!monitor) return
     const toplevel = Hyprland.activeToplevel
     const address = toplevel ? String(toplevel.address || "") : ""
     returnWindow = !address ? "" : address.startsWith("0x") ? address : "0x" + address

@@ -19,7 +19,18 @@ Rectangle {
 
   PwObjectTracker { objects: root.sink ? [root.sink] : [] }
 
+  // The transport buttons' glows, behind every button. Outside the column, which would
+  // otherwise lay it out as one of its rows.
+  Item {
+    id: transportGlows
+    x: column.x + transport.x
+    y: column.y + transport.y
+    width: transport.width
+    height: transport.height
+  }
+
   Column {
+    id: column
     anchors.fill: parent
     anchors.margins: 28
     spacing: 22
@@ -56,6 +67,7 @@ Rectangle {
         ]
 
         Rectangle {
+          id: transportButton
           required property var modelData
 
           width: (transport.width - 2 * Theme.gap) / 3
@@ -66,8 +78,10 @@ Rectangle {
 
           // Play/pause glows while something plays.
           GlowEdge {
+            box: transportButton
+            beneath: transportGlows
             margin: 24
-            glow: parent.modelData.main && root.player && root.player.isPlaying ? 0.7 : 0
+            glow: transportButton.modelData.main && root.player && root.player.isPlaying ? 0.7 : 0
           }
 
           Text {

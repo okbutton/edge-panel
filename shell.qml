@@ -14,14 +14,21 @@ PanelWindow {
 
   readonly property string screenName: Quickshell.env("EDGE_SCREEN") || config.screen
   readonly property var focused: ToplevelManager.activeToplevel
+  // What runs inside the focused window, and the plugin chosen from it. The plugin only
+  // changes once the window's programs are known, so focusing herdr in a terminal goes
+  // straight to herdr, not to the terminal's controls first.
   property var processes: []
-  readonly property var plugin: Plugins.resolve(loader.plugins, focused ? focused.appId : "", focused ? focused.title : "", processes)
+  property var plugin: Plugins.resolve([], "", "", [])
+  property bool inspectAgain: false
+  // The Edge, or the monitor config.json or EDGE_SCREEN names. Until it's there the panel
+  // stays hidden, rather than covering another monitor and moving its new windows away.
+  readonly property var edgeScreen: Quickshell.screens.find(s => screenName ? s.name === screenName : /XENEON EDGE/i.test(s.model)) ?? null
   // screen.devicePixelRatio rounds fractional scales up, so ask Hyprland for the real one.
   readonly property var monitor: screen ? Hyprland.monitorFor(screen) : null
   readonly property real dpr: monitor && monitor.scale > 0 ? monitor.scale : 1
 
-  screen: Quickshell.screens.find(s => screenName ? s.name === screenName : /XENEON EDGE/i.test(s.model))
-    ?? Quickshell.screens[0]
+  screen: edgeScreen
+  visible: !!edgeScreen
   anchors.left: true
   anchors.bottom: true
   implicitWidth: 2560 / dpr
@@ -43,11 +50,14 @@ PanelWindow {
     color: Theme.panelBackground
   }
 
-  onPluginChanged: pager.positionViewAtBeginning()
-  onFocusedChanged: {
-    processes = []
-    inspectSoon.restart()
+  function updatePlugin() {
+    const next = Plugins.resolve(loader.plugins, focused ? focused.appId : "", focused ? focused.title : "", processes)
+    if (next !== plugin) plugin = next
   }
+
+  onPluginChanged: pager.positionViewAtBeginning()
+  onFocusedChanged: inspectSoon.restart()
+  onProcessesChanged: updatePlugin()
 
   FileView {
     path: Quickshell.shellPath("config.json")
@@ -68,13 +78,16 @@ PanelWindow {
     }
   }
 
-  PluginLoader { id: loader }
+  PluginLoader {
+    id: loader
+    onPluginsChanged: win.updatePlugin()
+  }
 
   HomeAssistant { id: home }
 
   EdgeWindows {
     id: edgeWindows
-    screen: win.screen
+    screen: win.edgeScreen
   }
 
   // Find what's running inside the focused window, as with herdr inside foot.
@@ -84,12 +97,20 @@ PanelWindow {
     stdout: StdioCollector {
       onStreamFinished: win.processes = Plugins.windowProcesses(text)
     }
+    // Focus moved again while it looked: look once more, at the window focused now.
+    onExited: if (win.inspectAgain) {
+      win.inspectAgain = false
+      running = true
+    }
   }
 
   Timer {
     id: inspectSoon
-    interval: 100
-    onTriggered: inspect.running = true
+    interval: 50
+    onTriggered: {
+      if (inspect.running) win.inspectAgain = true
+      else inspect.running = true
+    }
   }
 
   // A terminal's title changes when a program starts or stops inside it.
@@ -252,8 +273,8 @@ PanelWindow {
       // Opens the System screen.
       Text {
         id: systemButton
-        anchors.right: closeMock.left
-        anchors.rightMargin: 44
+        anchors.right: parent.right
+        anchors.rightMargin: 32
         anchors.verticalCenter: parent.verticalCenter
         text: "\u{F061A}"
         color: Theme.textDim
@@ -266,24 +287,6 @@ PanelWindow {
           onClicked: systemScreen.open = true
         }
       }
-
-      // Only useful while the mock-up is covering part of a real monitor.
-      Text {
-        id: closeMock
-        anchors.right: parent.right
-        anchors.rightMargin: 32
-        anchors.verticalCenter: parent.verticalCenter
-        text: ""
-        color: Theme.textDim
-        font.family: Theme.font
-        font.pixelSize: 40
-
-        MouseArea {
-          anchors.fill: parent
-          anchors.margins: -20
-          onClicked: Qt.quit()
-        }
-      }
     }
 
     // The whole of the rest belongs to the focused app, one swipeable page at a time.
@@ -293,7 +296,7 @@ PanelWindow {
       id: pager
 
       readonly property int inset: 28
-      readonly property int insetTop: 32
+      readonly property int insetTop: 40
 
       y: header.height - insetTop
       width: parent.width

@@ -43,10 +43,25 @@ SideScreen {
     return days ? `${days}d ${hours}h` : hours ? `${hours}h ${minutes}m` : `${minutes}m`
   }
 
+  // The page asked for, until the pager can show it: it can't move while the screen is
+  // shut, and Home Assistant's pages may not have loaded yet.
+  property int pendingPage: -1
+
   function show(index) {
     open = true
-    pager.positionViewAtIndex(index, ListView.Beginning)
+    pendingPage = index
+    showPending()
   }
+
+  function showPending() {
+    if (pendingPage < 0 || pendingPage >= pager.count || !visible || !pager.visible) return
+    pager.currentIndex = pendingPage
+    pager.positionViewAtIndex(pendingPage, ListView.Beginning)
+    pendingPage = -1
+  }
+
+  onVisibleChanged: if (visible) Qt.callLater(showPending)
+  onOpenChanged: if (!open) pendingPage = -1
 
   function record(next) {
     const add = (series, value) => series.concat([value]).slice(-historyLength)
@@ -236,6 +251,7 @@ SideScreen {
 
     anchors.fill: parent
     visible: !!root.info
+    onVisibleChanged: if (visible) Qt.callLater(root.showPending)
     orientation: ListView.Horizontal
     snapMode: ListView.SnapOneItem
     highlightRangeMode: ListView.StrictlyEnforceRange
