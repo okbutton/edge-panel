@@ -10,7 +10,20 @@ SideScreen {
   property int gridRows: 3
 
   // Energy comes first, when Home Assistant's energy dashboard is set up.
-  readonly property var pages: (home.showEnergy ? [{ name: "Energy", energy: true }] : []).concat(home.pages)
+  readonly property var latestPages: (home.showEnergy ? [{ name: "Energy", energy: true }] : []).concat(home.pages)
+  // Home Assistant's pages reload whenever Home opens. A new list sends the pager back to its
+  // first page, so it's replaced only when it differs, and the pager put back where it was.
+  property var pages: []
+  onLatestPagesChanged: {
+    if (JSON.stringify(latestPages) === JSON.stringify(pages)) return
+    const keep = pager.currentIndex
+    pages = latestPages
+    if (keep > 0 && keep < pager.count) {
+      pager.currentIndex = keep
+      pager.positionViewAtIndex(keep, ListView.Beginning)
+    }
+  }
+  Component.onCompleted: pages = latestPages
 
   // The page asked for, until the pager can show it: it can't move while the screen is
   // shut, and Home Assistant's pages may not have loaded yet.
