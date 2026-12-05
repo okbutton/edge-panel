@@ -31,7 +31,8 @@ Singleton {
     borderWidth: 2,
     shadow: 0,
     pixelCorners: false,
-    shadowColor: "@line"
+    shadowColor: "@line",
+    glow: 1
   })
 
   // A skin's value for key, or the default. A value of "@name" means "the same as name",
@@ -85,6 +86,8 @@ Singleton {
   readonly property int borderWidth: value("borderWidth")
   readonly property int shadow: value("shadow")
   readonly property bool pixelCorners: value("pixelCorners")
+  // How strongly lit tiles glow, 0 to 1.
+  readonly property real glow: Math.max(0, Math.min(1, Number(value("glow")) || 0))
 
   readonly property bool followsOmarchy: baseName === "omarchy"
   readonly property string omarchyDir: Quickshell.env("HOME") + "/.local/state/omarchy/current"

@@ -34,6 +34,15 @@ Rectangle {
   border.width: action.active ? 2 * Theme.borderWidth : Theme.borderWidth
   Pixels {}
 
+  // Lit when on, and while its work is under way or waiting on you. It holds still rather
+  // than breathing, so a busy agent doesn't keep the panel redrawing.
+  GlowEdge {
+    color: root.armed || root.action.danger || root.action.status === "blocked" ? Theme.danger : Theme.accent
+    glow: root.armed || root.action.active ? 1
+      : root.action.status === "working" || root.action.status === "blocked" ? 0.6
+      : 0
+  }
+
   // A dangerous button needs a second tap, so a stray touch can't close anything.
   Timer {
     id: disarm

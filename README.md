@@ -149,6 +149,7 @@ Black:
 | `shadow` | `0` | Hard drop shadow offset, in Edge pixels. `0` for none |
 | `shadowColor` | `@line` | The shadow's colour |
 | `pixelCorners` | `false` | `true` steps each corner in by one border width, pixel-art style |
+| `glow` | `1` | How strongly lit buttons glow, `0` to `1`; `0` turns the glow off |
 | `base` | — | A skin to build on: another skin's name, or `omarchy` |
 
 A colour written `@name` means the same colour as another key, so a skin built on

@@ -140,6 +140,7 @@ PanelWindow {
     // Pull down from here for workspaces and media.
     Item {
       id: header
+      z: 1
       width: parent.width
       height: 92
       opacity: stage.appOpacity
@@ -286,13 +287,17 @@ PanelWindow {
     }
 
     // The whole of the rest belongs to the focused app, one swipeable page at a time.
+    // It reaches past the buttons on every side, to the panel's edges and up behind the
+    // header, so their glow isn't cut off square by its clipping.
     ListView {
       id: pager
 
-      x: 28
-      y: header.height
-      width: parent.width - 56
-      height: parent.height - y - 28
+      readonly property int inset: 28
+      readonly property int insetTop: 32
+
+      y: header.height - insetTop
+      width: parent.width
+      height: parent.height - y
       orientation: ListView.Horizontal
       snapMode: ListView.SnapOneItem
       highlightRangeMode: ListView.StrictlyEnforceRange
@@ -302,16 +307,24 @@ PanelWindow {
       opacity: stage.appOpacity
       visible: opacity > 0
 
-      delegate: PluginPage {
+      delegate: Item {
+        id: pageItem
         required property var modelData
         required property int index
 
-        page: modelData
-        showing: index === pager.currentIndex
-        gridColumns: Math.max(1, config.buttonColumns)
-        gridRows: Math.max(1, config.buttonRows)
         width: pager.width
         height: pager.height
+
+        PluginPage {
+          x: pager.inset
+          y: pager.insetTop
+          width: parent.width - 2 * pager.inset
+          height: parent.height - y - pager.inset
+          page: pageItem.modelData
+          showing: pageItem.index === pager.currentIndex
+          gridColumns: Math.max(1, config.buttonColumns)
+          gridRows: Math.max(1, config.buttonRows)
+        }
       }
     }
 

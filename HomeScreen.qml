@@ -61,7 +61,11 @@ SideScreen {
   ListView {
     id: pager
 
+    // Reaches past the buttons to the panel's edges and up behind the header, so their
+    // glow isn't cut off square by its clipping. Each page is inset by as much.
     anchors.fill: parent
+    anchors.margins: -28
+    anchors.topMargin: -32
     orientation: ListView.Horizontal
     snapMode: ListView.SnapOneItem
     highlightRangeMode: ListView.StrictlyEnforceRange
@@ -69,12 +73,18 @@ SideScreen {
     clip: true
     model: root.pages
 
-    delegate: Loader {
+    delegate: Item {
       required property var modelData
 
       width: pager.width
       height: pager.height
-      sourceComponent: modelData.energy ? energyPage : buttonPage
+
+      Loader {
+        anchors.fill: parent
+        anchors.margins: 28
+        anchors.topMargin: 32
+        sourceComponent: parent.modelData.energy ? energyPage : buttonPage
+      }
 
       Component {
         id: energyPage

@@ -134,6 +134,10 @@ Rectangle {
           border.width: Theme.borderWidth + 1
           Pixels {}
 
+          GlowEdge {
+            glow: parent.current ? 1 : parent.visibleElsewhere ? 0.35 : 0
+          }
+
           Text {
             anchors.centerIn: parent
             text: parent.modelData

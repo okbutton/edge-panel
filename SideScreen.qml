@@ -39,6 +39,8 @@ Rectangle {
 
   Item {
     id: header
+    // Above the body, which reaches up behind it.
+    z: 1
     width: parent.width
     height: 92
 

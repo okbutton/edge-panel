@@ -51,7 +51,7 @@ Rectangle {
       Repeater {
         model: [
           { icon: "", run: () => root.player && root.player.previous() },
-          { icon: root.player && root.player.isPlaying ? "" : "", run: () => root.player && root.player.togglePlaying() },
+          { icon: root.player && root.player.isPlaying ? "" : "", main: true, run: () => root.player && root.player.togglePlaying() },
           { icon: "", run: () => root.player && root.player.next() }
         ]
 
@@ -63,6 +63,12 @@ Rectangle {
           radius: Theme.radius
           color: tap.pressed ? Theme.surfacePressed : Theme.inset
           opacity: root.player ? 1 : 0.4
+
+          // Play/pause glows while something plays.
+          GlowEdge {
+            margin: 24
+            glow: parent.modelData.main && root.player && root.player.isPlaying ? 0.7 : 0
+          }
 
           Text {
             anchors.centerIn: parent
