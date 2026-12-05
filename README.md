@@ -8,6 +8,8 @@ buttons for Spotify or YouTube, the command palette and debugger for VS Code, li
 status for [herdr](https://herdr.dev), and so on. Each app integration is a small JSON
 plugin, picked up automatically.
 
+![Edge Panel on the Xeneon Edge: the pull-down's workspaces, system controls and media in the Matte Black skin, and the theme picker in the Weyland-Yutani skin with effects on](docs/edge-panel.png)
+
 ## Features
 
 - **Follows focus.** Switches to the focused app's controls instantly, matching on the
