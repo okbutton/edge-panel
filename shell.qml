@@ -26,7 +26,10 @@ PanelWindow {
   anchors.bottom: true
   implicitWidth: 2560 / dpr
   implicitHeight: 720 / dpr
-  color: Theme.panelBackground
+  // The window itself is always clear, and the panel's background is drawn inside it. A
+  // window that starts opaque tells Hyprland it is solid, and Quickshell doesn't take that
+  // back when it turns see-through, so Hyprland stops drawing the wallpaper behind it.
+  color: "transparent"
   exclusionMode: ExclusionMode.Ignore
 
   // Never take keyboard focus, or tapping a button would defocus the app it controls.
@@ -34,6 +37,11 @@ PanelWindow {
   WlrLayershell.layer: config.aboveFullscreen ? WlrLayer.Overlay : WlrLayer.Top
   WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
   WlrLayershell.namespace: "edge-panel"
+
+  Rectangle {
+    anchors.fill: parent
+    color: Theme.panelBackground
+  }
 
   onPluginChanged: pager.positionViewAtBeginning()
   onFocusedChanged: {
