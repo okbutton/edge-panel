@@ -55,8 +55,12 @@ void main() {
   vec4 outside = vec4(0.0);
   float ds = sdRoundBox(p - c - vec2(0.0, 10.0), c, radius);
   float shadow = exp(-max(ds, 0.0) / 14.0) * 0.32 * shadowOn * smoothstep(-2.0, 2.0, d);
+  // Both fade out before the item's edge, so neither ends in a hard line. The shadow sits
+  // 10 px lower, so it has that much less room below.
+  shadow *= 1.0 - smoothstep((margin - 10.0) * 0.5, margin - 10.0, ds);
   outside = vec4(0.0, 0.0, 0.0, shadow);
   float halo = exp(-max(d, 0.0) / 14.0) * glow * 0.55 * smoothstep(-1.0, 1.0, d);
+  halo *= 1.0 - smoothstep(margin * 0.5, margin, d);
   // Brighter than its alpha on purpose: the halo adds light to whatever is behind it.
   outside = vec4(glowColor.rgb * halo, halo * 0.6) + outside * (1.0 - halo * 0.6);
   if (part > 1.5) {
