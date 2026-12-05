@@ -17,7 +17,7 @@ plugin, picked up automatically.
   Window page: fullscreen, maximise, float, split and close.
 - **Pull-down.** Swipe down from the header for workspaces 1–6, system controls and media.
   - **System controls:** the Omarchy menu, stay awake, night light, do not disturb, mic
-    mute, audio output, screenshot and lock.
+    mute, audio output, screenshot, lock and effects.
   - **Media:** now playing, previous, play/pause, next, and a volume bar you drag.
 - **Home Assistant screen.** Tap the house in the header for your smart home. It opens on an energy overview like Home Assistant's energy dashboard, then
   one page per room of lights, switches, scenes, thermostats, media players and more.
@@ -29,6 +29,9 @@ plugin, picked up automatically.
   workspace you were last using.
 - **Touch-safe.** The panel never takes keyboard focus, so pressing a button doesn't
   disturb the app it controls. Destructive actions can require a second tap.
+- **Effects, when you want them.** The Effects button in the pull-down turns on a moving
+  background, glass tiles, water ripples and motion, drawn on the GPU. Off, the default, the
+  panel is flat and uses no GPU while idle. See Effects.
 - **Live reload.** Plugins and settings apply as soon as they're saved.
 
 ## Requirements
@@ -37,7 +40,7 @@ plugin, picked up automatically.
 - Quickshell 0.3 or later
 - `wtype`, `jq` and `wpctl` (PipeWire)
 - Optionally, `nethogs`, for every program's network use (see the System section)
-- Python 3, for the Home Assistant screen
+- Python 3, for the Home Assistant screen, and for effects' GPU sharing
 - JetBrainsMono Nerd Font, for the icons
 - [Omarchy](https://omarchy.org), for the menu and the system controls. The rest of the
   panel works on any Hyprland setup.
@@ -167,6 +170,56 @@ you switch theme. So does any skin with `"base": "omarchy"`, such as `pixel`:
 { "base": "omarchy", "font": "DepartureMono Nerd Font", "line": "@textDim",
   "radius": 0, "borderWidth": 6, "shadow": 6, "pixelCorners": true }
 ```
+
+## Effects
+
+The **Effects** button in the pull-down's System controls turns the effects on and off, and
+lights while they're on. The choice is saved as `effects.enabled` in `config.json`, so it
+lasts across restarts; `qs -p ~/edge-panel ipc call panel effects true` sets it from a
+script. Off, the default, nothing below runs and the panel looks and costs as it always has.
+
+- **Moving background**: slow domain-warped noise in the theme's colours
+  (`shaders/aurora.frag`), rendered at a quarter of the panel's size, so it costs very little.
+- **Glass tiles**: every button and card is a pane of glass (`Glass.qml`, `shaders/glass.frag`)
+  that blurs, magnifies and bends the background at its rounded edges. It has a lit rim and a
+  soft shadow; when it's on, its border glows. Touching it sends soft ripples out from your
+  finger.
+- **Water ripples**: each touch is a drop in water. Waves spread through the background,
+  visible through every pane (`TouchFx.qml`, `shaders/ripple.frag`). It only watches, so
+  touches still reach the buttons.
+- **Motion**: pages turn in 3D as you swipe, buttons cascade in when you switch apps and spring
+  when pressed, the app's name swaps in, and a drop of accent colour stretches between the page
+  dots. Screens slide in more slowly. The volume is a bar of liquid that sloshes when it
+  changes, the album art is blurred behind the media card, and the graphs glow.
+
+The rest of `config.json`'s `effects` object tunes them, applied as soon as it's saved:
+
+| Key | Default | |
+| --- | --- | --- |
+| `enabled` | false | Set by the Effects button |
+| `motion` | 1 | Background speed; 0 freezes it |
+| `aurora` | 1 | How strongly the background shows its colours, 0 to 1 |
+| `glass` | true | Tiles bend and blur what's behind them; false makes them flat tinted panes |
+| `glassTint` | 0.5 | How much of a tile is its own colour rather than see-through |
+| `ripples` | true | Water ripples on touch |
+| `tilt` | true | 3D page turns |
+| `gpuAware` | true | Pause the effects while another program is working the GPU |
+| `gpuThreshold` | 20 | How much of the GPU, in percent, other programs must use to pause them |
+
+**Sharing the GPU.** While effects are on, `gpuwatch.py` reads every few seconds how much of
+the GPU other programs use (with `nvidia-smi pmon` on NVIDIA, from the kernel's DRM statistics
+on AMD and Intel), leaving out the panel and the compositor. Once it passes `gpuThreshold`,
+the panel stops drawing every frame: the background holds still and only touches, presses and
+page changes animate, for a few seconds each. The effects come back once other programs fall
+below half the threshold for three readings in a row (about ten seconds), so a game's loading
+screen doesn't switch them on and off.
+
+Skins gain two optional colours, `glowA` and `glowB`, for the background's moving colours
+(the `omarchy` skin takes them from the theme's blue and magenta). With effects on, the glass
+draws its own corners and shadow, so the pixel skin's stepped corners don't apply.
+
+The `.frag` files in `shaders/` are GLSL 4.4. After editing one, run `shaders/build.sh`
+(needs `qsb` from qt6-shadertools) to rebuild its `.qsb`, and the panel reloads.
 
 ## Home Assistant
 

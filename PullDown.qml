@@ -21,11 +21,14 @@ Rectangle {
     { icon: "", label: "Menu", menu: true },
     { icon: "", label: "Stay awake", run: ["omarchy", "toggle", "idle", "toggle"], toggle: "awake" },
     { icon: "", label: "Night light", run: ["omarchy", "toggle", "nightlight"], toggle: "night" },
-    { icon: "", label: "Do not disturb", run: ["omarchy", "toggle", "notification", "silencing"], toggle: "dnd" },
+    { icon: "", label: "DND", run: ["omarchy", "toggle", "notification", "silencing"], toggle: "dnd" },
     { icon: "", label: "Mic mute", run: ["omarchy", "audio", "input", "mute"], toggle: "mic" },
     { icon: "", label: "Audio output", run: ["omarchy", "audio", "output", "switch"] },
     { icon: "", label: "Screenshot", run: ["omarchy", "capture", "screenshot"], close: true },
-    { icon: "", label: "Lock", run: ["omarchy", "system", "lock"], close: true, confirm: true }
+    { icon: "", label: "Lock", run: ["omarchy", "system", "lock"], close: true, confirm: true },
+    // Glow's moving background, glass and motion: lit while on. It uses the GPU, so it's off
+    // unless chosen.
+    { icon: "\u{F0068}", label: "Effects", effects: true }
   ]
 
   // Follows a finger while dragging, then settles open or shut.
@@ -41,6 +44,11 @@ Rectangle {
   }
 
   function press(control) {
+    // Stays open, to see the change.
+    if (control.effects) {
+      Fx.setEnabled(!Fx.enabled)
+      return
+    }
     if (control.close || control.menu) open = false
     if (control.menu) windows.openMenu()
     else Quickshell.execDetached(control.run)
@@ -206,7 +214,7 @@ Rectangle {
       anchors.topMargin: 12
       anchors.bottom: parent.bottom
       width: parent.width
-      columns: 4
+      columns: 5
       spacing: Theme.gap
 
       Repeater {
@@ -216,10 +224,10 @@ Rectangle {
           required property var modelData
 
           // ActionButton runs commands itself; route through press() for the menu and toggles.
-          action: Object.assign({}, modelData, { run: null, active: !!root.toggles[modelData.toggle] })
+          action: Object.assign({}, modelData, { run: null, active: modelData.effects ? Fx.enabled : !!root.toggles[modelData.toggle] })
           glowLayer: systemGlows
           onTriggered: root.press(modelData)
-          width: (system.width - 3 * system.spacing) / 4
+          width: (system.width - 4 * system.spacing) / 5
           height: (system.height - system.spacing) / 2
         }
       }
