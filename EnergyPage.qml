@@ -44,10 +44,11 @@ Item {
     property color dot: "transparent"
 
     radius: Theme.radius
-    color: Theme.surface
+    color: Fx.enabled ? "transparent" : Theme.surface
     border.color: Theme.line
-    border.width: Theme.borderWidth
+    border.width: Fx.enabled ? 0 : Theme.borderWidth
     Pixels {}
+    GlassFace {}
 
     Column {
       anchors.left: parent.left
@@ -142,10 +143,11 @@ Item {
     width: parent.width - x
     height: parent.height
     radius: Theme.radius
-    color: Theme.surface
+    color: Fx.enabled ? "transparent" : Theme.surface
     border.color: Theme.line
-    border.width: Theme.borderWidth
+    border.width: Fx.enabled ? 0 : Theme.borderWidth
     Pixels {}
+    GlassFace {}
 
     Text {
       id: chartTitle

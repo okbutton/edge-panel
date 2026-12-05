@@ -146,10 +146,11 @@ SideScreen {
     width: (cards.width - 4 * cards.spacing) / 5
     height: cards.height
     radius: Theme.radius
-    color: Theme.surface
+    color: Fx.enabled ? "transparent" : Theme.surface
     border.color: Theme.line
-    border.width: Theme.borderWidth
+    border.width: Fx.enabled ? 0 : Theme.borderWidth
     Pixels {}
+    GlassFace {}
 
     Column {
       id: heading
@@ -432,10 +433,11 @@ SideScreen {
         width: processes.rowWidth
         height: processes.rowHeight
         radius: Theme.radius
-        color: Theme.surface
+        color: Fx.enabled ? "transparent" : Theme.surface
         border.color: Theme.line
-        border.width: Theme.borderWidth
+        border.width: Fx.enabled ? 0 : Theme.borderWidth
         Pixels {}
+        GlassFace {}
         clip: true
 
         // How busy, as a share of one core.
@@ -512,10 +514,11 @@ SideScreen {
           width: (networkPrograms.width - networkPrograms.spacing) / 2
           height: (networkPrograms.height - 5 * networkPrograms.spacing) / 6
           radius: Theme.radius
-          color: Theme.surface
+          color: Fx.enabled ? "transparent" : Theme.surface
           border.color: Theme.line
-          border.width: Theme.borderWidth
+          border.width: Fx.enabled ? 0 : Theme.borderWidth
           Pixels {}
+          GlassFace {}
           clip: true
 
           // As a share of the busiest program.

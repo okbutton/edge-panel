@@ -9,9 +9,11 @@ Item {
   readonly property Item box: parent
   readonly property int step: Math.max(1, Theme.borderWidth)
   // Inside a box that clips (a list row), the shadow would be cut off, so it's left out.
-  readonly property bool showShadow: Theme.shadow > 0 && !box.clip
+  // With effects on, the box is glass instead (GlassFace), so none of this shows.
+  readonly property bool showShadow: Theme.shadow > 0 && !box.clip && !Fx.enabled
 
   anchors.fill: parent
+  visible: !Fx.enabled
 
   // Behind the box, down and to the right. It belongs to the box itself, as only a direct
   // child with a negative z draws beneath its parent. It is drawn as the L that sticks out

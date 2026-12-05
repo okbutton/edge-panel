@@ -49,7 +49,8 @@ Rectangle {
 
   y: dragging ? dragY - height : (open ? 0 : -height)
   // See-through: the window's own background is behind, so none of its own.
-  color: Theme.seeThrough ? "transparent" : Theme.background
+  // With effects on, the moving background behind shows through.
+  color: Theme.seeThrough || Fx.enabled ? "transparent" : Theme.background
   visible: y > -height
 
   Behavior on y {
@@ -136,10 +137,20 @@ Rectangle {
           width: (workspaces.width - 5 * workspaces.spacing) / 6
           height: workspaces.height
           radius: Theme.radius
-          color: current ? Theme.accent : Theme.surface
+          color: Fx.enabled ? "transparent" : current ? Theme.accent : Theme.surface
           border.color: visibleElsewhere && !current ? Theme.accent : Theme.line
-          border.width: Theme.borderWidth + 1
+          border.width: Fx.enabled ? 0 : Theme.borderWidth + 1
           Pixels {}
+
+          GlassFace {
+            id: wsGlass
+            beneath: workspaceGlows
+            tint: workspaceTile.current ? Theme.accent : Theme.solidSurface
+            tintAmount: workspaceTile.current ? 0.8 : (Fx.glass ? Fx.glassTint : Theme.tileOpacity)
+            borderWidth: Theme.borderWidth + 1
+            glow: workspaceTile.current ? 1 : workspaceTile.visibleElsewhere ? 0.35 : 0
+            held: wsTap.pressed ? 1 : 0
+          }
 
           GlowEdge {
             box: workspaceTile
@@ -157,7 +168,9 @@ Rectangle {
           }
 
           MouseArea {
+            id: wsTap
             anchors.fill: parent
+            onPressed: mouse => wsGlass.press(mouse.x, mouse.y)
             onClicked: Quickshell.execDetached(["hyprctl", "dispatch", `hl.dsp.focus({ workspace = "${parent.modelData}" })`])
           }
         }
@@ -219,7 +232,15 @@ Rectangle {
     anchors.bottom: parent.bottom
     width: parent.width
     height: 84
-    color: Theme.surface
+    color: Fx.enabled ? "transparent" : Theme.surface
+    border.color: Theme.line
+    border.width: 0
+
+    GlassFace {
+      margin: 0
+      shadow: false
+      borderWidth: 0
+    }
 
     Rectangle {
       anchors.centerIn: parent

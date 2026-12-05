@@ -1,8 +1,10 @@
 import QtQuick
+import QtQuick.Effects
 import Quickshell.Services.Mpris
 import Quickshell.Services.Pipewire
 
-// Always on screen: now playing and the system volume.
+// Always on screen: now playing and the system volume. With effects on, the album art,
+// blurred, fills the card behind its glass, and the volume is a bar of liquid.
 Rectangle {
   id: root
 
@@ -10,12 +12,56 @@ Rectangle {
   readonly property var player: players.find(p => p.isPlaying) ?? players[0] ?? null
   readonly property var sink: Pipewire.defaultAudioSink
   readonly property real volume: sink && sink.audio ? sink.audio.volume : 0
+  readonly property string art: player && player.trackArtUrl ? player.trackArtUrl : ""
 
   radius: Theme.radius
-  color: Theme.surface
+  color: Fx.enabled ? "transparent" : Theme.surface
   border.color: Theme.line
-  border.width: Theme.borderWidth
+  border.width: Fx.enabled ? 0 : Theme.borderWidth
   Pixels {}
+  GlassFace {}
+
+  // With effects on: the album art, blurred and dimmed, cut to the card's rounded shape.
+  Loader {
+    anchors.fill: parent
+    active: Fx.enabled && root.art !== ""
+    sourceComponent: Item {
+      opacity: artImage.status === Image.Ready ? 0.55 : 0
+      visible: opacity > 0
+
+      Behavior on opacity { NumberAnimation { duration: 600 } }
+
+      Image {
+        id: artImage
+        anchors.fill: parent
+        source: root.art
+        fillMode: Image.PreserveAspectCrop
+        asynchronous: true
+        visible: false
+        sourceSize: Qt.size(512, 512)
+      }
+
+      Rectangle {
+        id: artMask
+        anchors.fill: parent
+        radius: root.radius
+        visible: false
+        layer.enabled: true
+      }
+
+      MultiEffect {
+        anchors.fill: parent
+        source: artImage
+        blurEnabled: true
+        blur: 1
+        blurMax: 64
+        saturation: 0.25
+        brightness: -0.25
+        maskEnabled: true
+        maskSource: artMask
+      }
+    }
+  }
 
   PwObjectTracker { objects: root.sink ? [root.sink] : [] }
 
@@ -73,8 +119,20 @@ Rectangle {
           width: (transport.width - 2 * Theme.gap) / 3
           height: 130
           radius: Theme.radius
-          color: tap.pressed ? Theme.surfacePressed : Theme.inset
+          color: Fx.enabled ? "transparent" : tap.pressed ? Theme.surfacePressed : Theme.inset
+          border.color: Theme.line
+          border.width: 0
           opacity: root.player ? 1 : 0.4
+
+          GlassFace {
+            id: buttonGlass
+            beneath: transportGlows
+            margin: 20
+            tint: Theme.background
+            held: tap.pressed ? 1 : 0
+            // Play/pause glows while something plays.
+            glow: transportButton.modelData.main && root.player && root.player.isPlaying ? 0.7 : 0
+          }
 
           // Play/pause glows while something plays.
           GlowEdge {
@@ -95,6 +153,7 @@ Rectangle {
           MouseArea {
             id: tap
             anchors.fill: parent
+            onPressed: mouse => buttonGlass.press(mouse.x, mouse.y)
             onClicked: parent.modelData.run()
           }
         }
@@ -123,19 +182,53 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         height: 84
         radius: Theme.radius
-        color: Theme.inset
+        color: Fx.enabled ? "transparent" : Theme.inset
 
         Rectangle {
+          visible: !Fx.enabled
           width: track.width * Math.min(root.volume, 1)
           height: parent.height
           radius: Theme.radius
           color: Theme.accent
         }
 
+        // With effects on, the volume is liquid: it slides to a new level and sloshes for a
+        // moment when it changes.
+        Loader {
+          anchors.fill: parent
+          active: Fx.enabled
+          sourceComponent: ShaderEffect {
+            id: liquid
+            property real level: Math.min(root.volume, 1)
+            property real stir: 0
+            readonly property size size: Qt.size(width, height)
+            readonly property real radius: Theme.radius
+            readonly property real time: Fx.clock
+            readonly property color fill: Theme.accent
+            readonly property color well: Qt.rgba(Theme.background.r, Theme.background.g, Theme.background.b, 0.7)
+
+            Behavior on level { SpringAnimation { spring: 4; damping: 0.35; epsilon: 0.001 } }
+            onLevelChanged: { stir = 1; calm.restart() }
+
+            NumberAnimation {
+              id: calm
+              target: liquid
+              property: "stir"
+              to: 0
+              duration: 1400
+              easing.type: Easing.OutCubic
+            }
+
+            fragmentShader: Qt.resolvedUrl("shaders/liquid.frag.qsb")
+          }
+        }
+
         Text {
           anchors.centerIn: parent
           text: Math.round(root.volume * 100) + "%"
           color: Theme.text
+          style: Fx.enabled ? Text.Outline : Text.Normal
+          styleColor: Qt.rgba(0, 0, 0, 0.35)
           font.family: Theme.font
           font.pixelSize: Theme.labelSize
           font.bold: true

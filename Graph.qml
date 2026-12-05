@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Effects
 
 // A line graph of recent values, newest on the right, filled beneath. "second" draws
 // another series over it as a plain line, as with network upload against download.
@@ -11,6 +12,18 @@ Canvas {
   property int length: 60
   property color colour: Theme.accent
   property color secondColour: Theme.text
+
+  // With effects on, the line glows in its own colour.
+  layer.enabled: Fx.enabled
+  layer.effect: MultiEffect {
+    shadowEnabled: true
+    shadowColor: root.colour
+    shadowBlur: 0.7
+    shadowOpacity: 0.8
+    shadowHorizontalOffset: 0
+    shadowVerticalOffset: 0
+    blurMax: 20
+  }
 
   onValuesChanged: requestPaint()
   onSecondChanged: requestPaint()

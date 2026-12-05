@@ -34,10 +34,26 @@ Rectangle {
   }
 
   radius: Theme.radius
-  color: armed ? Theme.danger : touch.pressed ? Theme.surfacePressed : Theme.surface
+  // With effects on, the glass below is its face instead.
+  color: Fx.enabled ? "transparent" : armed ? Theme.danger : touch.pressed ? Theme.surfacePressed : Theme.surface
   border.color: action.active || touch.pressed ? (action.danger ? Theme.danger : Theme.accent) : Theme.line
-  border.width: action.active ? 2 * Theme.borderWidth : Theme.borderWidth
+  border.width: Fx.enabled ? 0 : action.active ? 2 * Theme.borderWidth : Theme.borderWidth
   Pixels {}
+
+  GlassFace {
+    id: glass
+    beneath: root.glowLayer
+    tint: root.armed ? Theme.danger : Theme.solidSurface
+    tintAmount: root.armed ? 0.85 : (Fx.glass ? Fx.glassTint : Theme.tileOpacity)
+    glowColor: root.armed || root.action.danger || root.action.status === "blocked" ? Theme.danger : Theme.accent
+    borderWidth: root.action.active ? 2 * Theme.borderWidth : Theme.borderWidth
+    held: touch.pressed ? 1 : 0
+    // Lit when on; breathing while its work is under way.
+    glow: root.armed || root.action.active ? 1
+      : root.action.status === "working" ? 0.45 + 0.35 * Math.sin(Fx.clock * 3)
+      : root.action.status === "blocked" ? 0.6
+      : 0
+  }
 
   // Lit when on, and while its work is under way or waiting on you. It holds still rather
   // than breathing, so a busy agent doesn't keep the panel redrawing.
@@ -116,6 +132,7 @@ Rectangle {
   MouseArea {
     id: touch
     anchors.fill: parent
+    onPressed: mouse => glass.press(mouse.x, mouse.y)
     onClicked: root.trigger()
   }
 }

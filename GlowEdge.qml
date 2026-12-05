@@ -29,7 +29,8 @@ ShaderEffect {
   width: box.width + 2 * margin
   height: box.height + 2 * margin
   opacity: beneath ? box.opacity : 1
-  visible: strength > 0.001 && box.visible
+  // With effects on, the box's glass draws its glow instead (GlassFace).
+  visible: !Fx.enabled && strength > 0.001 && box.visible
 
   Behavior on glow { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } }
 
