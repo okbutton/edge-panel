@@ -1,0 +1,179 @@
+{
+  "name": "PrusaSlicer",
+  "icon": "\uf1b2",
+  "match": {
+    "app": "^prusa-slicer$"
+  },
+  "pages": [
+    {
+      "name": "Plate",
+      "actions": [
+        {
+          "icon": "\uf093",
+          "label": "Import",
+          "keys": "ctrl+i"
+        },
+        {
+          "icon": "\uf009",
+          "label": "Arrange",
+          "keys": "a"
+        },
+        {
+          "icon": "\uf067",
+          "label": "Add copy",
+          "keys": "plus"
+        },
+        {
+          "icon": "\uf068",
+          "label": "Remove copy",
+          "keys": "minus"
+        },
+        {
+          "icon": "\uf0c8",
+          "label": "Select all",
+          "keys": "ctrl+a"
+        },
+        {
+          "icon": "\uf1f8",
+          "label": "Delete",
+          "keys": "Delete"
+        },
+        {
+          "icon": "\uf0e2",
+          "label": "Undo",
+          "keys": "ctrl+z"
+        },
+        {
+          "icon": "\uf01e",
+          "label": "Redo",
+          "keys": "ctrl+y"
+        },
+        {
+          "icon": "\uf2d2",
+          "label": "Zoom to bed",
+          "keys": "b"
+        },
+        {
+          "icon": "\uf00e",
+          "label": "Zoom to objects",
+          "keys": "z"
+        }
+      ]
+    },
+    {
+      "name": "Slice",
+      "actions": [
+        {
+          "icon": "\uf0e7",
+          "label": "Slice",
+          "keys": "ctrl+r"
+        },
+        {
+          "icon": "\uf06e",
+          "label": "Editor / Preview",
+          "keys": "Tab"
+        },
+        {
+          "icon": "\uf019",
+          "label": "Export G-code",
+          "keys": "ctrl+g"
+        },
+        {
+          "icon": "\uf1d8",
+          "label": "Send to printer",
+          "keys": "ctrl+shift+g"
+        },
+        {
+          "icon": "\uf0c7",
+          "label": "Save project",
+          "keys": "ctrl+s"
+        },
+        {
+          "icon": "\uf1b2",
+          "label": "Plater",
+          "keys": "ctrl+1"
+        },
+        {
+          "icon": "\uf013",
+          "label": "Print settings",
+          "keys": "ctrl+2"
+        },
+        {
+          "icon": "\uf043",
+          "label": "Filament",
+          "keys": "ctrl+3"
+        },
+        {
+          "icon": "\uf02f",
+          "label": "Printer",
+          "keys": "ctrl+4"
+        }
+      ]
+    },
+    {
+      "name": "View",
+      "actions": [
+        {
+          "icon": "\uf1b2",
+          "label": "Iso",
+          "keys": "0"
+        },
+        {
+          "icon": "\uf062",
+          "label": "Top",
+          "keys": "1"
+        },
+        {
+          "icon": "\uf063",
+          "label": "Bottom",
+          "keys": "2"
+        },
+        {
+          "icon": "\uf0a5",
+          "label": "Front",
+          "keys": "3"
+        },
+        {
+          "icon": "\uf0a4",
+          "label": "Rear",
+          "keys": "4"
+        },
+        {
+          "icon": "\uf060",
+          "label": "Left",
+          "keys": "5"
+        },
+        {
+          "icon": "\uf061",
+          "label": "Right",
+          "keys": "6"
+        },
+        {
+          "icon": "\uf047",
+          "label": "Move",
+          "keys": "m"
+        },
+        {
+          "icon": "\uf065",
+          "label": "Scale",
+          "keys": "s"
+        },
+        {
+          "icon": "\uf01e",
+          "label": "Rotate",
+          "keys": "r"
+        },
+        {
+          "icon": "\uf175",
+          "label": "Lay on face",
+          "keys": "f"
+        },
+        {
+          "icon": "\uf0c4",
+          "label": "Cut",
+          "keys": "c"
+        }
+      ]
+    }
+  ]
+}

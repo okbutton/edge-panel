@@ -375,10 +375,17 @@ one.
 | Spotify | Spotify |
 | mpv | mpv |
 | Image Viewer | imv |
+| Media Viewer | Omaview, Omarchy's picture and video viewer. Pictures, video and file pages |
+| Flowtunes | Flowtunes: play, skip, pick a genre, lyrics |
 | VS Code | Visual Studio Code |
 | Obsidian | Obsidian |
 | Discord | Discord, desktop or web app |
 | Files | GNOME Files (Nautilus) |
+| Folio | Omarchy's file manager. Browse, edit and view pages |
+| Godot | The Godot editor: run, editors and script pages |
+| PrusaSlicer | Plate, slicing and camera views, and the move, scale, rotate and cut tools |
+| btop | btop opened with Omarchy's Activity shortcut |
+| Steam | The Steam client: library, store, friends, downloads, Big Picture |
 | LibreOffice | All LibreOffice apps |
 | Documents | GNOME Papers and Evince |
 | Desktop | Everything else |

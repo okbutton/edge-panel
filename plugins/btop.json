@@ -1,0 +1,138 @@
+{
+  "name": "btop",
+  "icon": "\uf080",
+  "match": {
+    "app": "^org\\.omarchy\\.btop$"
+  },
+  "pages": [
+    {
+      "name": "Processes",
+      "actions": [
+        {
+          "icon": "\uf062",
+          "label": "Up",
+          "keys": "Up"
+        },
+        {
+          "icon": "\uf063",
+          "label": "Down",
+          "keys": "Down"
+        },
+        {
+          "icon": "\uf05a",
+          "label": "Details",
+          "keys": "Return"
+        },
+        {
+          "icon": "\uf060",
+          "label": "Sort left",
+          "keys": "Left"
+        },
+        {
+          "icon": "\uf061",
+          "label": "Sort right",
+          "keys": "Right"
+        },
+        {
+          "icon": "\uf0dc",
+          "label": "Reverse",
+          "keys": "r"
+        },
+        {
+          "icon": "\uf0e8",
+          "label": "Tree",
+          "keys": "e"
+        },
+        {
+          "icon": "\uf0b0",
+          "label": "Filter",
+          "keys": "f"
+        },
+        {
+          "icon": "\uf12d",
+          "label": "Clear filter",
+          "keys": "Delete"
+        },
+        {
+          "icon": "\uf2db",
+          "label": "Per core",
+          "keys": "c"
+        },
+        {
+          "icon": "\uf04d",
+          "label": "Terminate",
+          "keys": "t",
+          "danger": true,
+          "confirm": true
+        },
+        {
+          "icon": "\uf00d",
+          "label": "Kill",
+          "keys": "k",
+          "danger": true,
+          "confirm": true
+        }
+      ]
+    },
+    {
+      "name": "View",
+      "actions": [
+        {
+          "icon": "\uf2db",
+          "label": "CPU",
+          "keys": "1"
+        },
+        {
+          "icon": "\uf538",
+          "label": "Memory",
+          "keys": "2"
+        },
+        {
+          "icon": "\uf1eb",
+          "label": "Network",
+          "keys": "3"
+        },
+        {
+          "icon": "\uf03a",
+          "label": "Processes",
+          "keys": "4"
+        },
+        {
+          "icon": "\uf26c",
+          "label": "GPU",
+          "keys": "5"
+        },
+        {
+          "icon": "\uf0a0",
+          "label": "Disks",
+          "keys": "d"
+        },
+        {
+          "icon": "\uf061",
+          "label": "Next preset",
+          "keys": "p"
+        },
+        {
+          "icon": "\uf060",
+          "label": "Prev preset",
+          "keys": "shift+p"
+        },
+        {
+          "icon": "\uf0c9",
+          "label": "Menu",
+          "keys": "Escape"
+        },
+        {
+          "icon": "\uf013",
+          "label": "Options",
+          "keys": "F2"
+        },
+        {
+          "icon": "\uf059",
+          "label": "Help",
+          "keys": "F1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "name": "Steam",
+  "icon": "\uf1b6",
+  "match": {
+    "app": "^steam$"
+  },
+  "pages": [
+    {
+      "name": "Steam",
+      "actions": [
+        {
+          "icon": "\uf11b",
+          "label": "Library",
+          "run": [
+            "steam",
+            "steam://open/games"
+          ]
+        },
+        {
+          "icon": "\uf07a",
+          "label": "Store",
+          "run": [
+            "steam",
+            "steam://store"
+          ]
+        },
+        {
+          "icon": "\uf0c0",
+          "label": "Friends",
+          "run": [
+            "steam",
+            "steam://open/friends"
+          ]
+        },
+        {
+          "icon": "\uf019",
+          "label": "Downloads",
+          "run": [
+            "steam",
+            "steam://open/downloads"
+          ]
+        },
+        {
+          "icon": "\uf26c",
+          "label": "Big Picture",
+          "run": [
+            "steam",
+            "steam://open/bigpicture"
+          ]
+        },
+        {
+          "icon": "\uf030",
+          "label": "Screenshots",
+          "run": [
+            "steam",
+            "steam://open/screenshots"
+          ]
+        }
+      ]
+    }
+  ]
+}

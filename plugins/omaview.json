@@ -1,0 +1,181 @@
+{
+  "name": "Media Viewer",
+  "icon": "\uf03e",
+  "match": {
+    "app": "^omaview$"
+  },
+  "pages": [
+    {
+      "name": "Pictures",
+      "actions": [
+        {
+          "icon": "\uf053",
+          "label": "Previous",
+          "keys": "Left"
+        },
+        {
+          "icon": "\uf054",
+          "label": "Next",
+          "keys": "Right"
+        },
+        {
+          "icon": "\uf00e",
+          "label": "Zoom in",
+          "keys": "plus"
+        },
+        {
+          "icon": "\uf010",
+          "label": "Zoom out",
+          "keys": "minus"
+        },
+        {
+          "icon": "\uf066",
+          "label": "Fit",
+          "keys": "0"
+        },
+        {
+          "icon": "\uf065",
+          "label": "Actual size",
+          "keys": "1"
+        },
+        {
+          "icon": "\uf01e",
+          "label": "Turn right",
+          "keys": "r"
+        },
+        {
+          "icon": "\uf0e2",
+          "label": "Turn left",
+          "keys": "shift+r"
+        },
+        {
+          "icon": "\uf040",
+          "label": "Edit",
+          "keys": "e"
+        },
+        {
+          "icon": "\uf05a",
+          "label": "Details",
+          "keys": "i"
+        }
+      ]
+    },
+    {
+      "name": "Video",
+      "actions": [
+        {
+          "icon": "\uf04a",
+          "label": "Back 5s",
+          "keys": "Left"
+        },
+        {
+          "icon": "\uf04b",
+          "label": "Play / Pause",
+          "keys": "space"
+        },
+        {
+          "icon": "\uf04e",
+          "label": "Forward 5s",
+          "keys": "Right"
+        },
+        {
+          "icon": "\uf048",
+          "label": "Frame back",
+          "keys": "comma"
+        },
+        {
+          "icon": "\uf051",
+          "label": "Frame forward",
+          "keys": "period"
+        },
+        {
+          "icon": "\uf027",
+          "label": "Quieter",
+          "keys": "Down"
+        },
+        {
+          "icon": "\uf028",
+          "label": "Louder",
+          "keys": "Up"
+        },
+        {
+          "icon": "\uf026",
+          "label": "Mute",
+          "keys": "m"
+        },
+        {
+          "icon": "\uf20a",
+          "label": "Subtitles",
+          "keys": "c"
+        },
+        {
+          "icon": "\uf001",
+          "label": "Audio track",
+          "keys": "a"
+        },
+        {
+          "icon": "\uf01e",
+          "label": "Loop",
+          "keys": "r"
+        },
+        {
+          "icon": "\uf0c4",
+          "label": "Trim",
+          "keys": "e"
+        }
+      ]
+    },
+    {
+      "name": "Files",
+      "actions": [
+        {
+          "icon": "\uf053",
+          "label": "Previous file",
+          "keys": "p"
+        },
+        {
+          "icon": "\uf054",
+          "label": "Next file",
+          "keys": "n"
+        },
+        {
+          "icon": "\uf00a",
+          "label": "Grid",
+          "keys": "ctrl+m"
+        },
+        {
+          "icon": "\uf0c9",
+          "label": "Controls",
+          "keys": "Tab"
+        },
+        {
+          "icon": "\uf065",
+          "label": "Fullscreen",
+          "keys": "f"
+        },
+        {
+          "icon": "\uf0c5",
+          "label": "Copy picture",
+          "keys": "ctrl+c"
+        },
+        {
+          "icon": "\uf07c",
+          "label": "Open",
+          "keys": "ctrl+o"
+        },
+        {
+          "icon": "\uf0e2",
+          "label": "Undo trash",
+          "keys": "ctrl+z"
+        },
+        {
+          "icon": "\uf1f8",
+          "label": "Move to trash",
+          "keys": "Delete",
+          "danger": true,
+          "confirm": true
+        }
+      ]
+    }
+  ]
+}

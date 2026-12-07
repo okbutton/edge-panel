@@ -1,0 +1,144 @@
+{
+  "name": "Godot",
+  "icon": "\uf11b",
+  "match": {
+    "app": "^godot$"
+  },
+  "pages": [
+    {
+      "name": "Run",
+      "actions": [
+        {
+          "icon": "\uf04b",
+          "label": "Run project",
+          "keys": "F5"
+        },
+        {
+          "icon": "\uf144",
+          "label": "Run scene",
+          "keys": "F6"
+        },
+        {
+          "icon": "\uf03a",
+          "label": "Run a scene",
+          "keys": "ctrl+shift+F5"
+        },
+        {
+          "icon": "\uf04c",
+          "label": "Pause",
+          "keys": "F7"
+        },
+        {
+          "icon": "\uf04d",
+          "label": "Stop",
+          "keys": "F8"
+        },
+        {
+          "icon": "\uf0c7",
+          "label": "Save scene",
+          "keys": "ctrl+s"
+        },
+        {
+          "icon": "\uf0c5",
+          "label": "Save all",
+          "keys": "ctrl+shift+alt+s"
+        },
+        {
+          "icon": "\uf002",
+          "label": "Quick open",
+          "keys": "ctrl+p"
+        },
+        {
+          "icon": "\uf1b2",
+          "label": "Open scene",
+          "keys": "ctrl+shift+o"
+        },
+        {
+          "icon": "\uf120",
+          "label": "Commands",
+          "keys": "ctrl+shift+p"
+        }
+      ]
+    },
+    {
+      "name": "Editors",
+      "actions": [
+        {
+          "icon": "\uf03e",
+          "label": "2D",
+          "keys": "ctrl+F1"
+        },
+        {
+          "icon": "\uf1b2",
+          "label": "3D",
+          "keys": "ctrl+F2"
+        },
+        {
+          "icon": "\uf121",
+          "label": "Script",
+          "keys": "ctrl+F3"
+        },
+        {
+          "icon": "\uf11b",
+          "label": "Game",
+          "keys": "ctrl+F4"
+        },
+        {
+          "icon": "\uf2d0",
+          "label": "Bottom panel",
+          "keys": "ctrl+j"
+        },
+        {
+          "icon": "\uf065",
+          "label": "Distraction free",
+          "keys": "ctrl+shift+F11"
+        },
+        {
+          "icon": "\uf1c9",
+          "label": "Open script",
+          "keys": "ctrl+alt+o"
+        },
+        {
+          "icon": "\uf059",
+          "label": "Help",
+          "keys": "F1"
+        }
+      ]
+    },
+    {
+      "name": "Script",
+      "actions": [
+        {
+          "icon": "\uf002",
+          "label": "Find",
+          "keys": "ctrl+f"
+        },
+        {
+          "icon": "\uf0cb",
+          "label": "Go to line",
+          "keys": "ctrl+g"
+        },
+        {
+          "icon": "\uf075",
+          "label": "Comment",
+          "keys": "ctrl+k"
+        },
+        {
+          "icon": "\uf0e2",
+          "label": "Undo",
+          "keys": "ctrl+z"
+        },
+        {
+          "icon": "\uf01e",
+          "label": "Redo",
+          "keys": "ctrl+shift+z"
+        },
+        {
+          "icon": "\uf0c7",
+          "label": "Save",
+          "keys": "ctrl+s"
+        }
+      ]
+    }
+  ]
+}

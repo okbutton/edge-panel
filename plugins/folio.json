@@ -1,0 +1,181 @@
+{
+  "name": "Folio",
+  "icon": "\uf07b",
+  "match": {
+    "app": "^folio$"
+  },
+  "pages": [
+    {
+      "name": "Browse",
+      "actions": [
+        {
+          "icon": "\uf060",
+          "label": "Back",
+          "keys": "alt+Left"
+        },
+        {
+          "icon": "\uf061",
+          "label": "Forward",
+          "keys": "alt+Right"
+        },
+        {
+          "icon": "\uf148",
+          "label": "Up",
+          "keys": "BackSpace"
+        },
+        {
+          "icon": "\uf015",
+          "label": "Home",
+          "keys": "alt+Home"
+        },
+        {
+          "icon": "\uf0c1",
+          "label": "Type a path",
+          "keys": "ctrl+l"
+        },
+        {
+          "icon": "\uf002",
+          "label": "Search",
+          "keys": "slash"
+        },
+        {
+          "icon": "\uf06e",
+          "label": "Preview",
+          "keys": "space"
+        },
+        {
+          "icon": "\uf070",
+          "label": "Hidden files",
+          "keys": "ctrl+h"
+        },
+        {
+          "icon": "\uf08d",
+          "label": "Pin folder",
+          "keys": "ctrl+p"
+        },
+        {
+          "icon": "\uf021",
+          "label": "Reload",
+          "keys": "F5"
+        }
+      ]
+    },
+    {
+      "name": "Edit",
+      "actions": [
+        {
+          "icon": "\uf0c4",
+          "label": "Cut",
+          "keys": "ctrl+x"
+        },
+        {
+          "icon": "\uf0c5",
+          "label": "Copy",
+          "keys": "ctrl+c"
+        },
+        {
+          "icon": "\uf0ea",
+          "label": "Paste",
+          "keys": "ctrl+v"
+        },
+        {
+          "icon": "\uf07c",
+          "label": "New folder",
+          "keys": "ctrl+shift+n"
+        },
+        {
+          "icon": "\uf040",
+          "label": "Rename",
+          "keys": "F2"
+        },
+        {
+          "icon": "\uf24d",
+          "label": "Duplicate",
+          "keys": "ctrl+shift+d"
+        },
+        {
+          "icon": "\uf0c1",
+          "label": "Copy path",
+          "keys": "ctrl+shift+c"
+        },
+        {
+          "icon": "\uf0e2",
+          "label": "Undo",
+          "keys": "ctrl+z"
+        },
+        {
+          "icon": "\uf01e",
+          "label": "Redo",
+          "keys": "ctrl+shift+z"
+        },
+        {
+          "icon": "\uf1f8",
+          "label": "Move to trash",
+          "keys": "Delete",
+          "danger": true,
+          "confirm": true
+        }
+      ]
+    },
+    {
+      "name": "View",
+      "actions": [
+        {
+          "icon": "\uf0db",
+          "label": "Columns",
+          "keys": "ctrl+1"
+        },
+        {
+          "icon": "\uf03a",
+          "label": "List",
+          "keys": "ctrl+2"
+        },
+        {
+          "icon": "\uf00a",
+          "label": "Grid",
+          "keys": "ctrl+3"
+        },
+        {
+          "icon": "\uf00e",
+          "label": "Bigger",
+          "keys": "ctrl+equal"
+        },
+        {
+          "icon": "\uf010",
+          "label": "Smaller",
+          "keys": "ctrl+minus"
+        },
+        {
+          "icon": "\uf0b2",
+          "label": "Normal size",
+          "keys": "ctrl+0"
+        },
+        {
+          "icon": "\uf0dc",
+          "label": "Sort order",
+          "keys": "ctrl+s"
+        },
+        {
+          "icon": "\uf07b",
+          "label": "Folders first",
+          "keys": "ctrl+alt+s"
+        },
+        {
+          "icon": "\uf0db",
+          "label": "Split",
+          "keys": "ctrl+alt+n"
+        },
+        {
+          "icon": "\uf00d",
+          "label": "Close pane",
+          "keys": "ctrl+w"
+        },
+        {
+          "icon": "\uf2d0",
+          "label": "New window",
+          "keys": "ctrl+n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "name": "Flowtunes",
+  "icon": "\uf001",
+  "match": {
+    "app": "^flowtunes$"
+  },
+  "pages": [
+    {
+      "name": "Player",
+      "actions": [
+        {
+          "icon": "\uf04b",
+          "label": "Play / Pause",
+          "keys": "space"
+        },
+        {
+          "icon": "\uf051",
+          "label": "Next tune",
+          "keys": "n"
+        },
+        {
+          "icon": "\uf0ca",
+          "label": "Pick genre",
+          "keys": "g"
+        },
+        {
+          "icon": "\uf130",
+          "label": "Lyrics",
+          "keys": "l"
+        },
+        {
+          "icon": "\uf2db",
+          "label": "Music model",
+          "keys": "m"
+        },
+        {
+          "icon": "\uf128",
+          "label": "Shortcuts",
+          "keys": "question"
+        }
+      ]
+    },
+    {
+      "name": "Genres",
+      "actions": [
+        {
+          "icon": "\uf060",
+          "label": "Left",
+          "keys": "Left"
+        },
+        {
+          "icon": "\uf062",
+          "label": "Up",
+          "keys": "Up"
+        },
+        {
+          "icon": "\uf063",
+          "label": "Down",
+          "keys": "Down"
+        },
+        {
+          "icon": "\uf061",
+          "label": "Right",
+          "keys": "Right"
+        },
+        {
+          "icon": "\uf04b",
+          "label": "Play genre",
+          "keys": "Return"
+        },
+        {
+          "icon": "\uf00d",
+          "label": "Back",
+          "keys": "Escape"
+        }
+      ]
+    }
+  ]
+}
