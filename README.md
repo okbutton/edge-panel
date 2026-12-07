@@ -17,7 +17,9 @@ plugin, picked up automatically.
   a terminal, for example).
 - **Swipeable pages.** Swipe sideways through each app's pages. Every app also gets a
   Window page: fullscreen, maximise, float, split and close.
-- **Pull-down.** Swipe down from the header for workspaces 1–6, system controls and media.
+- **Pull-down.** Swipe down from the header for workspaces, system controls and media.
+  - **Workspaces:** 1–3 on each of your two main monitors (1–6 with one), for Omarchy's
+    per-monitor workspaces. Tapping one goes there on its own monitor, as Super+number does.
   - **System controls:** the Omarchy menu, stay awake, night light, do not disturb, mic
     mute, audio output, screenshot, lock, effects and themes.
   - **Media:** now playing, previous, play/pause, next, and a volume bar you drag.

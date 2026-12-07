@@ -3,7 +3,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 
-// Slides down over the app controls: workspaces, system controls and media, whichever
+// Slides down over the app controls: each monitor's workspaces, system controls and media, whichever
 // app has focus. Dragged open from the header in shell.qml, and shut from the grip
 // along its bottom.
 Rectangle {
@@ -34,6 +34,46 @@ Rectangle {
 
   // The Themes button: shell.qml opens the theme picker.
   signal themesRequested()
+
+  // The monitors with workspaces to show: all but the Edge, left to right.
+  readonly property var mainMonitors: Hyprland.monitors.values
+    .filter(m => !windows.monitor || m.name !== windows.monitor.name)
+    .sort((a, b) => a.x - b.x || a.y - b.y)
+  // Six tiles in all, shared between the monitors: three each for two.
+  readonly property int slotsPerMonitor: Math.max(1, Math.floor(6 / Math.max(1, mainMonitors.length)))
+
+  // Connector -> block, from the state file Omarchy keeps: "block<TAB>connector<TAB>identity".
+  property var blocks: ({})
+
+  FileView {
+    path: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/omarchy/monitors/workspaces"
+    watchChanges: true
+    onFileChanged: reload()
+    onLoaded: {
+      const next = {}
+      for (const line of text().split("\n")) {
+        const [block, connector] = line.split("\t")
+        if (connector) next[connector] = Number(block)
+      }
+      root.blocks = next
+    }
+  }
+
+  // A monitor's block of ten. Without the state file, the block of what it shows, since
+  // Omarchy keeps each monitor on its own.
+  function blockOf(monitor) {
+    if (monitor.name in blocks) return blocks[monitor.name]
+    const id = monitor.activeWorkspace ? monitor.activeWorkspace.id : 0
+    return id > 0 ? Math.floor((id - 1) / 10) : 0
+  }
+
+  function groupTitle(index) {
+    const count = mainMonitors.length
+    if (count === 1) return "Workspaces"
+    const side = count === 2 ? ["Left", "Right"][index]
+      : index === 0 ? "Left" : index === count - 1 ? "Right" : count === 3 ? "Middle" : "Monitor " + (index + 1)
+    return side + " workspaces"
+  }
 
   // Follows a finger while dragging, then settles open or shut.
   function follow(stageY) {
@@ -117,84 +157,113 @@ Rectangle {
     width: 1480
     height: parent.height - grip.height - 44
 
-    ThemeText {
-      id: workspacesTitle
-      text: "Workspaces"
-      color: Theme.textDim
-      font.family: Theme.font
-      font.pixelSize: 30
-      font.bold: true
-    }
-
-    // The workspaces' glows, behind every workspace.
-    Item {
-      id: workspaceGlows
-      anchors.fill: workspaces
-    }
-
+    // A group of workspace tiles for each main monitor, left to right. Each monitor owns
+    // its own workspaces 1-10 (Omarchy's per-monitor blocks: the first monitor's are
+    // 1-10, the next 11-20, and so on), so a tile is a slot on its monitor and goes
+    // through o.workspaces.focus, the same as Super+<number>.
     Row {
       id: workspaces
-      anchors.top: workspacesTitle.bottom
-      anchors.topMargin: 12
       width: parent.width
-      height: 140
-      spacing: Theme.gap
+      spacing: Theme.gap * 3
 
       Repeater {
-        model: [1, 2, 3, 4, 5, 6]
+        model: root.mainMonitors
 
-        Rectangle {
-          id: workspaceTile
-          required property int modelData
-          // The focused window's workspace: touching the Edge focuses the Edge's own monitor.
-          readonly property bool current: !!Hyprland.activeToplevel && !!Hyprland.activeToplevel.workspace
-            && Hyprland.activeToplevel.workspace.id === modelData
-          // Showing on a monitor, though not the focused one.
-          readonly property bool visibleElsewhere: Hyprland.monitors.values.some(m => m.activeWorkspace && m.activeWorkspace.id === modelData)
+        Column {
+          id: group
+          required property var modelData
+          required property int index
+          readonly property int block: root.blockOf(modelData)
 
-          width: (workspaces.width - 5 * workspaces.spacing) / 6
-          height: workspaces.height
-          radius: Theme.radius
-          color: Fx.enabled ? "transparent" : current ? Theme.accent : Theme.surface
-          border.color: visibleElsewhere && !current ? Theme.accent : Theme.line
-          border.width: Fx.enabled ? 0 : Theme.borderWidth + 1
-          scale: Fx.enabled && wsTap.pressed ? 0.95 : 1
-          Behavior on scale {
-            enabled: Fx.enabled
-            SpringAnimation { spring: 6; damping: 0.28; epsilon: 0.002 }
-          }
-          Pixels {}
-
-          GlassFace {
-            id: wsGlass
-            beneath: workspaceGlows
-            tint: workspaceTile.current ? Theme.accent : Theme.solidSurface
-            tintAmount: workspaceTile.current ? 0.8 : (Fx.glass ? Fx.glassTint : Theme.tileOpacity)
-            borderWidth: Theme.borderWidth + 1
-            glow: workspaceTile.current ? 1 : workspaceTile.visibleElsewhere ? 0.35 : 0
-            held: wsTap.pressed ? 1 : 0
-          }
-
-          GlowEdge {
-            box: workspaceTile
-            beneath: workspaceGlows
-            glow: workspaceTile.current ? 1 : workspaceTile.visibleElsewhere ? 0.35 : 0
-          }
+          width: (workspaces.width - (root.mainMonitors.length - 1) * workspaces.spacing) / Math.max(1, root.mainMonitors.length)
+          spacing: 12
 
           ThemeText {
-            anchors.centerIn: parent
-            text: parent.modelData
-            color: parent.current ? Theme.background : Theme.text
+            text: root.groupTitle(group.index)
+            color: Theme.textDim
             font.family: Theme.font
-            font.pixelSize: 64
+            font.pixelSize: 30
             font.bold: true
           }
 
-          MouseArea {
-            id: wsTap
-            anchors.fill: parent
-            onPressed: mouse => wsGlass.press(mouse.x, mouse.y)
-            onClicked: Quickshell.execDetached(["hyprctl", "dispatch", `hl.dsp.focus({ workspace = "${parent.modelData}" })`])
+          // The workspaces' glows, behind this group's workspaces.
+          Item {
+            width: parent.width
+            height: 140
+
+            Item {
+              id: workspaceGlows
+              anchors.fill: parent
+            }
+
+            Row {
+              id: tiles
+              anchors.fill: parent
+              spacing: Theme.gap
+
+              Repeater {
+                model: root.slotsPerMonitor
+
+                Rectangle {
+                  id: workspaceTile
+                  required property int index
+                  readonly property int slot: index + 1
+                  readonly property int workspaceId: group.block * 10 + slot
+                  // The focused window's workspace: touching the Edge focuses the Edge's own monitor.
+                  readonly property bool current: !!Hyprland.activeToplevel && !!Hyprland.activeToplevel.workspace
+                    && Hyprland.activeToplevel.workspace.id === workspaceId
+                  // Showing on its monitor, though not the focused one.
+                  readonly property bool visibleElsewhere: !!group.modelData.activeWorkspace
+                    && group.modelData.activeWorkspace.id === workspaceId
+
+                  width: (tiles.width - (root.slotsPerMonitor - 1) * tiles.spacing) / root.slotsPerMonitor
+                  height: tiles.height
+                  radius: Theme.radius
+                  color: Fx.enabled ? "transparent" : current ? Theme.accent : Theme.surface
+                  border.color: visibleElsewhere && !current ? Theme.accent : Theme.line
+                  border.width: Fx.enabled ? 0 : Theme.borderWidth + 1
+                  scale: Fx.enabled && wsTap.pressed ? 0.95 : 1
+                  Behavior on scale {
+                    enabled: Fx.enabled
+                    SpringAnimation { spring: 6; damping: 0.28; epsilon: 0.002 }
+                  }
+                  Pixels {}
+
+                  GlassFace {
+                    id: wsGlass
+                    beneath: workspaceGlows
+                    tint: workspaceTile.current ? Theme.accent : Theme.solidSurface
+                    tintAmount: workspaceTile.current ? 0.8 : (Fx.glass ? Fx.glassTint : Theme.tileOpacity)
+                    borderWidth: Theme.borderWidth + 1
+                    glow: workspaceTile.current ? 1 : workspaceTile.visibleElsewhere ? 0.35 : 0
+                    held: wsTap.pressed ? 1 : 0
+                  }
+
+                  GlowEdge {
+                    box: workspaceTile
+                    beneath: workspaceGlows
+                    glow: workspaceTile.current ? 1 : workspaceTile.visibleElsewhere ? 0.35 : 0
+                  }
+
+                  ThemeText {
+                    anchors.centerIn: parent
+                    text: workspaceTile.slot
+                    color: workspaceTile.current ? Theme.background : Theme.text
+                    font.family: Theme.font
+                    font.pixelSize: 64
+                    font.bold: true
+                  }
+
+                  MouseArea {
+                    id: wsTap
+                    anchors.fill: parent
+                    onPressed: mouse => wsGlass.press(mouse.x, mouse.y)
+                    onClicked: Quickshell.execDetached(["hyprctl", "dispatch",
+                      `o.workspaces.focus(${workspaceTile.slot}, "${group.modelData.name}")`])
+                  }
+                }
+              }
+            }
           }
         }
       }
